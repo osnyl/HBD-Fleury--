@@ -1,39 +1,39 @@
 # Un cadeau pour toi
 
-Petit site statique personnel en français, conçu pour présenter un album photo, une playlist et des poèmes autour d’un globe animé. Aucun framework ni outil de compilation n’est nécessaire ; les contenus sont séparés de la mise en page pour être faciles à remplacer.
+Site statique en français, conçu pour une surprise d’anniversaire à découvrir sur téléphone. La scène centrale reprend l’univers 3D du projet d’origine : galaxie de particules, HBD lumineux, cœur pulsant et photos facultatives en orbite.
 
-## Structure
+## Fichiers principaux
 
-- `index.html` : sections, navigation et structure accessible de la page.
-- `style.css` : identité visuelle, mise en page responsive et globe animé.
-- `app.js` : affichage des souvenirs, lecture audio et fenêtres de lecture.
-- `content.js` : seul fichier à modifier pour ajouter les contenus.
-- `assets/photos/` : photos de l’album.
-- `assets/audio/` : fichiers audio (`.mp3`, `.ogg` ou format supporté par le navigateur).
-- `assets/poems/` : emplacement prévu pour les textes si on décide de les déplacer en fichiers séparés.
+- `index.html` : structure de la page actuelle.
+- `style.css` : apparence responsive et styles de la galaxie.
+- `app.js` : affichage des contenus, commandes audio et scène 3D.
+- `content.js` : contenus du site et emplacements prévus pour le futur parcours en plusieurs étapes.
+- `PROJECT_BRIEF.md` : intention complète et notes de passation.
+- `MEDIA_GUIDE.md` : où déposer les fichiers et comment les relier.
 
-## Ajouter des contenus
+## Dossiers pour les médias
 
-Dans `content.js`, ajoute une entrée dans la liste correspondante. Les chemins sont relatifs à la racine du site.
-
-```js
-window.SURPRISE_CONTENT = {
-  photos: [
-    { src: 'assets/photos/photo-01.jpg', title: 'Un beau jour', caption: 'Notre promenade au soleil.', alt: 'Nous deux dehors' }
-  ],
-  songs: [
-    { src: 'assets/audio/chanson-01.mp3', title: 'Notre chanson', note: 'Celle qui me fait penser à toi.' }
-  ],
-  poems: [
-    { title: 'Pour toi', excerpt: 'Quelques mots du cœur…', text: 'Mon poème ici.\nLes retours à la ligne sont conservés.' }
-  ]
-};
+```text
+assets/
+├── photos/
+│   ├── ouverture/   # photo de la première scène
+│   ├── galaxie/     # photos qui tournent autour de la scène 3D
+│   └── famille/     # photo finale de la mère, de la sœur et d’Osnyl
+├── audio/
+│   ├── galaxie/     # chanson de la surprise 3D
+│   ├── message/     # chanson du message dans son cadre
+│   └── famille/     # chanson de la photo finale
+└── poems/           # textes ou poèmes à conserver comme fichiers
 ```
 
-Les médias précédents ont été retirés de la version de travail à la demande ; Git conserve les versions antérieures dans l’historique du dépôt.
+Dépose les photos et chansons dans le dossier correspondant. Pour savoir comment les nommer et les relier dans `content.js`, suis le [guide des médias](MEDIA_GUIDE.md).
 
-## Lancer localement
+## Ajouter des contenus à la page actuelle
 
-À la racine du dossier, exécuter `python3 -m http.server 8000` puis ouvrir `http://localhost:8000`. Un serveur local est recommandé pour le test, même si cette version n’a pas de compilation.
+La page actuelle lit ses photos, chansons et poèmes dans `content.js`. Un fichier déposé dans `assets/` n’apparaît pas tout seul ; son chemin doit aussi être inscrit dans la configuration. Le guide contient des exemples prêts à adapter.
 
-Le globe respecte le réglage système « réduire les animations ». Les images sont chargées en différé et les fichiers audio ne sont préchargés qu’à la demande.
+Les champs `journey.opening`, `journey.galaxy`, `journey.message` et `journey.family` préparent la structure du futur parcours. Les étapes en plusieurs pages ou scènes ne sont pas encore reliées à l’interface. Le parcours sera ajusté après examen d’un premier rendu.
+
+## Tester localement
+
+À la racine du dépôt, lance `python3 -m http.server 8000` et ouvre `http://localhost:8000`. Aucun outil de compilation n’est nécessaire.
