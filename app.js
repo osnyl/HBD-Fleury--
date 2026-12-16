@@ -196,3 +196,156 @@
   renderSongs();
   renderPoems();
 })();
+
+
+// Scène 3D inspirée de l’expérience originale : une galaxie en spirale,
+// un cœur qui pulse, le titre HBD et les photos fournies dans content.js.
+(function initMemoryGalaxy() {
+  const host = document.getElementById('galaxy-container');
+  if (!host || !window.THREE) return;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 80);
+  camera.position.set(0, 1.25, 7.2);
+  camera.lookAt(0, 0.15, 0);
+
+  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.setSize(host.clientWidth, host.clientHeight);
+  if ('outputEncoding' in renderer && THREE.sRGBEncoding) renderer.outputEncoding = THREE.sRGBEncoding;
+  host.appendChild(renderer.domElement);
+
+  // Trois bras spiraux, dans l’esprit de la scène d’origine, avec moins de points.
+  const starCount = window.innerWidth < 600 ? 2300 : 3600;
+  const starPositions = new Float32Array(starCount * 3);
+  const starColors = new Float32Array(starCount * 3);
+  const palette = [[1, .72, .42], [1, .38, .62], [.53, .67, 1]];
+  for (let i = 0; i < starCount; i++) {
+    const radius = .35 + Math.random() * 4.1;
+    const arm = i % 3;
+    const angle = arm * (Math.PI * 2 / 3) + radius * 1.2 + (Math.random() - .5) * .48;
+    starPositions[i * 3] = Math.cos(angle) * radius;
+    starPositions[i * 3 + 1] = (Math.random() - .5) * (.12 + radius * .035);
+    starPositions[i * 3 + 2] = Math.sin(angle) * radius;
+    const tint = palette[arm];
+    const brightness = .5 + Math.random() * .5;
+    starColors[i * 3] = tint[0] * brightness;
+    starColors[i * 3 + 1] = tint[1] * brightness;
+    starColors[i * 3 + 2] = tint[2] * brightness;
+  }
+  const starGeometry = new THREE.BufferGeometry();
+  starGeometry.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+  starGeometry.setAttribute('color', new THREE.BufferAttribute(starColors, 3));
+  const galaxy = new THREE.Points(starGeometry, new THREE.PointsMaterial({ size: .022, vertexColors: true, transparent: true, opacity: .9, depthWrite: false }));
+  scene.add(galaxy);
+
+  // HBD en poussière d’étoiles dorées.
+  const textCanvas = document.createElement('canvas');
+  textCanvas.width = 420; textCanvas.height = 170;
+  const textContext = textCanvas.getContext('2d', { willReadFrequently: true });
+  textContext.font = '700 112px Arial, sans-serif';
+  textContext.textAlign = 'center';
+  textContext.textBaseline = 'middle';
+  textContext.fillStyle = '#fff';
+  textContext.fillText('HBD', 210, 88);
+  const pixels = textContext.getImageData(0, 0, textCanvas.width, textCanvas.height).data;
+  const textPoints = [];
+  for (let y = 0; y < textCanvas.height; y += 4) {
+    for (let x = 0; x < textCanvas.width; x += 4) {
+      if (pixels[(y * textCanvas.width + x) * 4 + 3] > 100) {
+        textPoints.push((x - 210) * .009, (85 - y) * .009 + 1.02, (Math.random() - .5) * .12);
+      }
+    }
+  }
+  const textGeometry = new THREE.BufferGeometry();
+  textGeometry.setAttribute('position', new THREE.Float32BufferAttribute(textPoints, 3));
+  const titleStars = new THREE.Points(textGeometry, new THREE.PointsMaterial({ color: 0xffd487, size: .034, transparent: true, opacity: .98 }));
+  scene.add(titleStars);
+
+  // Cœur volumétrique rose, qui respire lentement.
+  const heartCount = 720;
+  const heartPositions = new Float32Array(heartCount * 3);
+  for (let i = 0; i < heartCount; i++) {
+    const t = Math.random() * Math.PI * 2;
+    const fill = Math.sqrt(Math.random());
+    const x = 16 * Math.pow(Math.sin(t), 3) * fill;
+    const y = (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * fill;
+    heartPositions[i * 3] = x * .043;
+    heartPositions[i * 3 + 1] = y * .043 - .38;
+    heartPositions[i * 3 + 2] = (Math.random() - .5) * .22;
+  }
+  const heartGeometry = new THREE.BufferGeometry();
+  heartGeometry.setAttribute('position', new THREE.BufferAttribute(heartPositions, 3));
+  const heart = new THREE.Points(heartGeometry, new THREE.PointsMaterial({ color: 0xff6eaa, size: .027, transparent: true, opacity: .86, depthWrite: false }));
+  scene.add(heart);
+
+  // Petites légendes en orbite, qui relient la scène aux sections du site.
+  const labelsGroup = new THREE.Group();
+  ['Souvenirs', 'Chansons', 'Poèmes'].forEach((label, index, all) => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 420; canvas.height = 100;
+    const ctx = canvas.getContext('2d');
+    ctx.font = '600 34px Arial, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#fff0db'; ctx.shadowColor = '#ff8fba'; ctx.shadowBlur = 12;
+    ctx.fillText(label, 210, 50);
+    const texture = new THREE.CanvasTexture(canvas);
+    const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, transparent: true, depthWrite: false }));
+    const angle = index / all.length * Math.PI * 2;
+    sprite.position.set(Math.cos(angle) * 2.65, .38, Math.sin(angle) * 2.65);
+    sprite.scale.set(.95, .23, 1);
+    labelsGroup.add(sprite);
+  });
+  scene.add(labelsGroup);
+
+  // Photos personnelles : elles restent facultatives, ajoutées depuis content.js.
+  const photosGroup = new THREE.Group();
+  const photos = (window.SURPRISE_CONTENT?.photos || []).filter(photo => photo && photo.src);
+  const loader = new THREE.TextureLoader();
+  photos.slice(0, 8).forEach((photo, index, all) => {
+    loader.load(photo.src, texture => {
+      const angle = index / all.length * Math.PI * 2;
+      const frame = new THREE.Mesh(
+        new THREE.PlaneGeometry(.7, .76),
+        new THREE.MeshBasicMaterial({ map: texture, side: THREE.DoubleSide, color: 0xffffff })
+      );
+      const orbitAngle = angle;
+      frame.position.set(Math.cos(orbitAngle) * 2.05, -.3 + Math.sin(index * 1.3) * .12, Math.sin(orbitAngle) * 2.05);
+      frame.rotation.y = -orbitAngle + Math.PI / 2;
+      photosGroup.add(frame);
+    }, undefined, () => {});
+  });
+  scene.add(photosGroup);
+
+  let frameId = 0;
+  let running = false;
+  const render = () => {
+    if (!running || document.hidden) return;
+    frameId = requestAnimationFrame(render);
+    if (!reducedMotion) {
+      galaxy.rotation.y += .0012;
+      titleStars.rotation.y += .0017;
+      labelsGroup.rotation.y += .0015;
+      photosGroup.rotation.y += .0013;
+      const pulse = 1 + Math.sin(performance.now() * .0018) * .055;
+      heart.scale.setScalar(pulse);
+      heart.rotation.y += .0018;
+    }
+    renderer.render(scene, camera);
+  };
+  const start = () => { if (!running) { running = true; render(); } };
+  const stop = () => { running = false; cancelAnimationFrame(frameId); };
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  const resizeObserver = new ResizeObserver(() => {
+    const width = host.clientWidth;
+    const height = host.clientHeight;
+    if (!width || !height) return;
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    renderer.setSize(width, height);
+    renderer.render(scene, camera);
+  });
+  resizeObserver.observe(host);
+  document.querySelector('.hero-art')?.classList.add('is-ready');
+  start();
+})();
