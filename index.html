@@ -1,34 +1,95 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HBD Fleury 🙂</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101518">
+  <meta name="description" content="Un petit coin plein de souvenirs, de chansons et de mots doux.">
+  <title>Un cadeau pour toi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="content.js" defer></script>
+  <script src="app.js" defer></script>
 </head>
 <body>
-    <div id="welcome-screen">
-        <h1>Joyeux Anniversaire !</h1>
-        <p>Clique sur le bouton pour commencer l'aventure...</p>
-        <button id="start-btn">Découvrir ma surprise ✨</button>
-    </div>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <a class="wordmark" href="#accueil" aria-label="Retour à l’accueil"><span class="wordmark-dot" aria-hidden="true"></span> Un cadeau pour toi</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu"><span></span><span></span></button>
+    <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
+      <a href="#souvenirs">Souvenirs</a>
+      <a href="#chansons">Chansons</a>
+      <a href="#poemes">Poèmes</a>
+      <a class="nav-note" href="#mot-doux">Un mot doux <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
 
-    <div id="canvas-container"></div>
+  <main id="contenu">
+    <section id="accueil" class="hero section-shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Un petit univers rien qu’à toi</p>
+        <h1 id="hero-title">Pour toi,<br><em>avec tout mon cœur.</em></h1>
+        <p class="hero-intro">J’ai rassemblé ici quelques images, des mélodies et des mots doux. Prends ton temps, cette petite surprise est à toi.</p>
+        <a class="primary-link" href="#souvenirs">Découvrir les souvenirs <span aria-hidden="true">↓</span></a>
+        <p class="hero-signature">Fait avec amour <span aria-hidden="true">✳</span></p>
+      </div>
+      <div class="hero-art" aria-label="Globe céleste animé, symbole des souvenirs qui nous relient" role="img">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="globe-halo"></div>
+        <svg class="globe" viewBox="0 0 320 320" aria-hidden="true">
+          <defs>
+            <radialGradient id="ocean" cx="35%" cy="27%" r="76%"><stop offset="0" stop-color="#d8b58e"/><stop offset=".42" stop-color="#8e7660"/><stop offset="1" stop-color="#38464a"/></radialGradient>
+            <linearGradient id="shade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#061116" stop-opacity=".54"/></linearGradient>
+            <clipPath id="globe-clip"><circle cx="160" cy="160" r="126"/></clipPath>
+          </defs>
+          <circle cx="160" cy="160" r="126" fill="url(#ocean)"/>
+          <g clip-path="url(#globe-clip)">
+            <g class="globe-map">
+              <path class="land" d="M47 84 69 61l28 4 13 16-10 11 13 10-7 19-18 8-4 19-15 5-8-16-22-4-9-18 14-10-9-12zm84-37 18-14 20 8 3 14-16 9-8 15-17-7zm33 65 20-13 22 5 11 14-11 11 8 18-17 18-6 26-15 20-13-12-6-27-17-18 1-18-15-17 18-15zm61-7 26-10 18 14-8 16-21 3-15-9zm-9 87 18-3 17 12-8 17-21 3-12-13z"/>
+              <path class="land land-soft" d="M257 66 278 70l13 19-8 19-20-5-9-16zM89 198l20 5 12 21-8 23-15 16-12-18-10-24z"/>
+            </g>
+            <ellipse class="globe-latitude" cx="160" cy="160" rx="125" ry="47"/>
+            <ellipse class="globe-latitude" cx="160" cy="160" rx="125" ry="91"/>
+            <ellipse class="globe-longitude" cx="160" cy="160" rx="49" ry="125"/>
+            <ellipse class="globe-longitude" cx="160" cy="160" rx="91" ry="125"/>
+            <circle cx="160" cy="160" r="126" fill="url(#shade)"/>
+          </g>
+          <circle class="globe-rim" cx="160" cy="160" r="126"/>
+          <circle class="globe-shine" cx="116" cy="84" r="8"/>
+        </svg>
+        <span class="orbit-point point-one" aria-hidden="true">✳</span><span class="orbit-point point-two" aria-hidden="true">·</span>
+        <span class="art-caption">Un monde de souvenirs</span>
+      </div>
+      <a class="scroll-cue" href="#souvenirs" aria-label="Défiler vers les souvenirs"><span></span></a>
+    </section>
 
-    <div id="modal" class="hidden">
-        <div class="modal-content">
-            <span id="close-btn">&times;</span>
-            <h2 id="modal-title"></h2>
-            <div id="modal-body"></div>
-        </div>
-    </div>
+    <section id="souvenirs" class="content-section section-shell" aria-labelledby="photos-title">
+      <div class="section-heading"><div><p class="eyebrow">01 <span class="eyebrow-line"></span> Les instants précieux</p><h2 id="photos-title">Notre album</h2></div><p class="section-aside">Des petits instants, de grands souvenirs.</p></div>
+      <div id="photo-grid" class="photo-grid" aria-live="polite"></div>
+    </section>
 
-    <!-- Éléments audio -->
-    <audio id="bg-music" src="chanson1.mp3" loop></audio>
-    <audio id="poem-music" src="chanson_poeme.mp3"></audio>
-    <audio id="joke-music" src="chansons_blague.mp3"></audio>
+    <section id="chansons" class="content-section music-section" aria-labelledby="songs-title">
+      <div class="section-shell">
+        <div class="section-heading"><div><p class="eyebrow">02 <span class="eyebrow-line"></span> À écouter doucement</p><h2 id="songs-title">Nos chansons</h2></div><p class="section-aside">Chaque mélodie garde un petit morceau d’histoire.</p></div>
+        <div class="music-layout"><div class="music-intro"><span class="record-icon" aria-hidden="true">♫</span><p>Installe-toi confortablement et choisis la chanson qui te fera sourire.</p></div><div id="song-list" class="song-list" aria-live="polite"></div></div>
+      </div>
+    </section>
 
-    <script src="script.js"></script>
+    <section id="poemes" class="content-section section-shell" aria-labelledby="poems-title">
+      <div class="section-heading"><div><p class="eyebrow">03 <span class="eyebrow-line"></span> Quelques mots du cœur</p><h2 id="poems-title">Poèmes & pensées</h2></div><p class="section-aside">Des mots qu’on ne dit pas toujours assez.</p></div>
+      <div id="poem-grid" class="poem-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="mot-doux" class="closing-section section-shell" aria-labelledby="closing-title">
+      <div class="closing-card"><p class="eyebrow">Pour finir, tout simplement</p><h2 id="closing-title">Je t’aime,<br><em>aujourd’hui et toujours.</em></h2><p>Merci pour ta douceur, ta force et tous les petits bonheurs que tu sèmes autour de toi.</p><span class="closing-flower" aria-hidden="true">✳</span></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="wordmark" href="#accueil"><span class="wordmark-dot" aria-hidden="true"></span> Un cadeau pour toi</a><p>Un petit monde créé avec amour.</p><a class="back-top" href="#accueil">Retour en haut ↑</a></footer>
+
+  <dialog id="media-dialog" class="media-dialog" aria-label="Aperçu du souvenir"><button class="dialog-close" type="button" aria-label="Fermer">×</button><div id="dialog-content"></div></dialog>
+  <div id="live-message" class="sr-only" aria-live="polite"></div>
 </body>
 </html>
