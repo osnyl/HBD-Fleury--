@@ -1,39 +1,44 @@
-# Un cadeau pour toi
+# Surprise d’anniversaire — 52 ans
 
-Site statique en français, conçu pour une surprise d’anniversaire à découvrir sur téléphone. La scène centrale reprend l’univers 3D du projet d’origine : galaxie de particules, HBD lumineux, cœur pulsant et photos facultatives en orbite.
+Site statique en français, pensé d’abord pour le téléphone. Il présente une histoire interactive en quatre scènes principales, avec un court compte à rebours entre l’accueil et la scène 3D.
+
+## Parcours
+
+1. Photo d’ouverture et extrait du poème qui s’écrit à l’écran.
+2. Compte à rebours de trois secondes, que l’on peut passer.
+3. Galaxie originale en particules avec HBD, cœur lumineux et photos en orbite.
+4. Poème complet dans un cadre avec une grande signature, puis conclusion avec les portraits de famille.
+
+La musique est associée à la scène 3D, au poème et à la conclusion. Chaque lecture démarre après une action de la personne pour respecter les règles audio des navigateurs mobiles. Les commandes permettent de mettre en pause ou de reprendre.
 
 ## Fichiers principaux
 
-- `index.html` : structure de la page actuelle.
-- `style.css` : apparence responsive et styles de la galaxie.
-- `app.js` : affichage des contenus, commandes audio et scène 3D.
-- `content.js` : contenus du site et emplacements prévus pour le futur parcours en plusieurs étapes.
-- `PROJECT_BRIEF.md` : intention complète et notes de passation.
-- `MEDIA_GUIDE.md` : où déposer les fichiers et comment les relier.
+- `index.html` : les écrans de l’expérience et leurs commandes.
+- `style.css` : l’apparence responsive.
+- `app.js` : la navigation, l’effet d’écriture, le compte à rebours, l’audio et la scène 3D.
+- `content.js` : les photos, chansons et textes utilisés.
+- `PROJECT_BRIEF.md` : chronologie et décisions de passation.
+- `MEDIA_GUIDE.md` : emplacement et format des médias.
 
-## Dossiers pour les médias
+## Médias
 
 ```text
 assets/
 ├── photos/
 │   ├── ouverture/   # photo de la première scène
 │   ├── galaxie/     # photos qui tournent autour de la scène 3D
-│   └── famille/     # photo finale de la mère, de la sœur et d’Osnyl
+│   └── famille/     # portraits individuels de la dernière scène
 ├── audio/
 │   ├── galaxie/     # chanson de la surprise 3D
-│   ├── message/     # chanson du message dans son cadre
-│   └── famille/     # chanson de la photo finale
-└── poems/           # textes ou poèmes à conserver comme fichiers
+│   ├── message/     # chanson du poème
+│   └── famille/     # chanson de conclusion
+└── poems/           # poèmes ou textes
 ```
 
-Dépose les photos et chansons dans le dossier correspondant. Pour savoir comment les nommer et les relier dans `content.js`, suis le [guide des médias](MEDIA_GUIDE.md).
+Ajoute les chemins dans `content.js` pour afficher de nouveaux médias. Les noms de fichier sans espaces facilitent le déploiement. Les originaux photo JPG restent conservés; les versions WebP servent à alléger les pages.
 
-## Ajouter des contenus à la page actuelle
-
-La page actuelle lit ses photos, chansons et poèmes dans `content.js`. Un fichier déposé dans `assets/` n’apparaît pas tout seul ; son chemin doit aussi être inscrit dans la configuration. Le guide contient des exemples prêts à adapter.
-
-Les champs `journey.opening`, `journey.galaxy`, `journey.message` et `journey.family` préparent la structure du futur parcours. Les étapes en plusieurs pages ou scènes ne sont pas encore reliées à l’interface. Le parcours sera ajusté après examen d’un premier rendu.
+La dernière scène présente actuellement trois portraits individuels. Aucune photo de groupe réunissant la mère, la sœur et Osnyl n’a été déposée; les personnes représentées sur les portraits n’ont pas encore été identifiées.
 
 ## Tester localement
 
-À la racine du dépôt, lance `python3 -m http.server 8000` et ouvre `http://localhost:8000`. Aucun outil de compilation n’est nécessaire.
+À la racine du dépôt, lance `python3 -m http.server 8000` puis ouvre `http://localhost:8000`. Aucun outil de compilation n’est nécessaire.

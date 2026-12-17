@@ -2,73 +2,116 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101518">
-  <meta name="description" content="Un petit coin plein de souvenirs, de chansons et de mots doux.">
-  <title>Un cadeau pour toi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101317">
+  <meta name="description" content="Une surprise d’anniversaire en plusieurs étapes, préparée avec amour.">
+  <title>Une surprise pour Maman — 52 ans</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Parisienne&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=journey-2">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-  <script src="content.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="content.js?v=journey-2" defer></script>
+  <script src="app.js?v=journey-2" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#contenu">Aller au contenu</a>
-  <header class="site-header">
-    <a class="wordmark" href="#accueil" aria-label="Retour à l’accueil"><span class="wordmark-dot" aria-hidden="true"></span> Un cadeau pour toi</a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu"><span></span><span></span></button>
-    <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
-      <a href="#souvenirs">Souvenirs</a>
-      <a href="#chansons">Chansons</a>
-      <a href="#poemes">Poèmes</a>
-      <a class="nav-note" href="#mot-doux">Un mot doux <span aria-hidden="true">↗</span></a>
-    </nav>
+  <a class="skip-link" href="#story">Aller à la surprise</a>
+  <header class="story-header">
+    <a class="wordmark" href="#accueil" aria-label="Revenir au début"><span class="wordmark-dot" aria-hidden="true"></span> Pour Maman <span class="age-mark">52</span></a>
+    <div class="progress-wrap" aria-label="Progression de la surprise">
+      <span class="progress-label" id="progress-label">Étape 1 sur 4</span>
+      <div class="progress-track" id="progress-track" aria-hidden="true">
+        <span class="is-current"></span><span></span><span></span><span></span>
+      </div>
+    </div>
   </header>
 
-  <main id="contenu">
-    <section id="accueil" class="hero section-shell" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span> Un petit univers rien qu’à toi</p>
-        <h1 id="hero-title">Pour toi,<br><em>avec tout mon cœur.</em></h1>
-        <p class="hero-intro">J’ai rassemblé ici quelques images, des mélodies et des mots doux. Prends ton temps, cette petite surprise est à toi.</p>
-        <a class="primary-link" href="#souvenirs">Découvrir les souvenirs <span aria-hidden="true">↓</span></a>
-        <p class="hero-signature">Fait avec amour <span aria-hidden="true">✳</span></p>
+  <main id="story" class="story">
+    <section class="story-step opening-stage" data-step="accueil" aria-labelledby="opening-title">
+      <div class="opening-layout">
+        <figure class="opening-photo-frame">
+          <img id="opening-photo" src="assets/photos/ouverture/photo-ouverture.webp" alt="">
+          <span class="photo-glow" aria-hidden="true"></span>
+          <figcaption>Un jour rien qu’à toi</figcaption>
+        </figure>
+        <div class="opening-copy">
+          <p class="eyebrow"><span></span> Une surprise préparée avec amour</p>
+          <h1 id="opening-title">Joyeux anniversaire,<br><em>Maman</em></h1>
+          <p class="handwritten" id="typed-intro" aria-live="polite"></p>
+          <button class="story-button" type="button" id="begin-surprise" data-go="compte-a-rebours" disabled>Découvre ta surprise <span aria-hidden="true">→</span></button>
+          <p class="opening-signoff">Pour tes 52 ans, avec tout mon cœur</p>
+        </div>
       </div>
-      <div class="hero-art" aria-label="Scène 3D de fête : galaxie en rotation, cœur lumineux et souvenirs en orbite" role="img">
+    </section>
+
+    <section class="story-step countdown-stage" data-step="compte-a-rebours" aria-labelledby="countdown-title" hidden>
+      <p class="eyebrow"><span></span> Tout est prêt</p>
+      <h1 id="countdown-title">Ta surprise arrive…</h1>
+      <div class="countdown-number" id="countdown-number" aria-live="assertive">3</div>
+      <p class="countdown-note">Un petit instant pour entrer dans ton univers.</p>
+      <button class="text-button" type="button" data-go="galaxie">Passer le compte à rebours</button>
+    </section>
+
+    <section class="story-step galaxy-stage" data-step="galaxie" aria-labelledby="galaxy-title" hidden>
+      <div class="galaxy-heading">
+        <p class="eyebrow"><span></span> Étape 2 · La surprise</p>
+        <h1 id="galaxy-title">Un univers <em>rien qu’à toi</em></h1>
+        <p>Des souvenirs tournent autour de toi, portés par la musique.</p>
+      </div>
+      <div class="galaxy-scene" id="galaxy-scene" role="img" aria-label="Une galaxie animée avec des photos en orbite">
         <div id="galaxy-container" aria-hidden="true"></div>
         <div class="galaxy-fallback" aria-hidden="true"><span>HBD</span><b>♥</b></div>
-        <span class="art-caption">Notre petit univers</span>
+        <span class="floating-emoji emoji-one" aria-hidden="true">✦</span>
+        <span class="floating-emoji emoji-two" aria-hidden="true">♡</span>
+        <span class="floating-emoji emoji-three" aria-hidden="true">✧</span>
+        <span class="floating-emoji emoji-four" aria-hidden="true">✨</span>
       </div>
-      <a class="scroll-cue" href="#souvenirs" aria-label="Défiler vers les souvenirs"><span></span></a>
-    </section>
-
-    <section id="souvenirs" class="content-section section-shell" aria-labelledby="photos-title">
-      <div class="section-heading"><div><p class="eyebrow">01 <span class="eyebrow-line"></span> Les instants précieux</p><h2 id="photos-title">Notre album</h2></div><p class="section-aside">Des petits instants, de grands souvenirs.</p></div>
-      <div id="photo-grid" class="photo-grid" aria-live="polite"></div>
-    </section>
-
-    <section id="chansons" class="content-section music-section" aria-labelledby="songs-title">
-      <div class="section-shell">
-        <div class="section-heading"><div><p class="eyebrow">02 <span class="eyebrow-line"></span> À écouter doucement</p><h2 id="songs-title">Nos chansons</h2></div><p class="section-aside">Chaque mélodie garde un petit morceau d’histoire.</p></div>
-        <div class="music-layout"><div class="music-intro"><span class="record-icon" aria-hidden="true">♫</span><p>Installe-toi confortablement et choisis la chanson qui te fera sourire.</p></div><div id="song-list" class="song-list" aria-live="polite"></div></div>
+      <div class="stage-actions galaxy-actions">
+        <button class="story-button" type="button" data-go="message" data-track="message">Lire ton poème <span aria-hidden="true">→</span></button>
+        <button class="back-button" type="button" data-go="accueil">Revoir le début</button>
       </div>
     </section>
 
-    <section id="poemes" class="content-section section-shell" aria-labelledby="poems-title">
-      <div class="section-heading"><div><p class="eyebrow">03 <span class="eyebrow-line"></span> Quelques mots du cœur</p><h2 id="poems-title">Poèmes & pensées</h2></div><p class="section-aside">Des mots qu’on ne dit pas toujours assez.</p></div>
-      <div id="poem-grid" class="poem-grid" aria-live="polite"></div>
+    <section class="story-step message-stage" data-step="message" aria-labelledby="poem-title" hidden>
+      <p class="eyebrow"><span></span> Étape 3 · Quelques mots du cœur</p>
+      <article class="poem-frame">
+        <span class="frame-sparkle sparkle-left" aria-hidden="true">✦</span>
+        <span class="frame-sparkle sparkle-right" aria-hidden="true">✦</span>
+        <p class="poem-label">Une lettre pour Maman</p>
+        <h1 class="poem-title" id="poem-title">🌹 Maman, mon premier amour,<br>ma plus grande force</h1>
+        <div class="poem-divider" aria-hidden="true"></div>
+        <div class="poem-scroll" id="poem-scroll" tabindex="0" aria-label="Poème">
+          <p class="poem-copy" id="poem-copy">Le poème se prépare…</p>
+        </div>
+        <footer class="poem-signature">
+          <span>Avec tout mon amour</span>
+          <strong>Joyeux anniversaire pour tes 52 ans !</strong>
+        </footer>
+      </article>
+      <div class="stage-actions">
+        <button class="story-button" type="button" data-go="famille" data-track="famille">Continuer vers notre famille <span aria-hidden="true">→</span></button>
+        <button class="back-button" type="button" data-go="galaxie">Retour à la surprise</button>
+      </div>
     </section>
 
-    <section id="mot-doux" class="closing-section section-shell" aria-labelledby="closing-title">
-      <div class="closing-card"><p class="eyebrow">Pour finir, tout simplement</p><h2 id="closing-title">Je t’aime,<br><em>aujourd’hui et toujours.</em></h2><p>Merci pour ta douceur, ta force et tous les petits bonheurs que tu sèmes autour de toi.</p><span class="closing-flower" aria-hidden="true">✳</span></div>
+    <section class="story-step family-stage" data-step="famille" aria-labelledby="family-title" hidden>
+      <div class="family-heading">
+        <p class="eyebrow"><span></span> Étape 4 · Notre famille</p>
+        <h1 id="family-title">Les visages de <em>ton histoire</em></h1>
+        <p class="family-note">Quelques portraits réunis pour finir cette surprise en famille.</p>
+      </div>
+      <div class="family-gallery" id="family-gallery" aria-label="Portraits de famille"></div>
+      <div class="family-signoff"><span aria-hidden="true">♡</span><p>Avec tout notre amour</p></div>
+      <div class="stage-actions">
+        <button class="story-button" type="button" data-go="accueil">Revoir la surprise <span aria-hidden="true">↺</span></button>
+        <button class="back-button" type="button" data-go="message">Retour au poème</button>
+      </div>
     </section>
   </main>
 
-  <footer class="site-footer"><a class="wordmark" href="#accueil"><span class="wordmark-dot" aria-hidden="true"></span> Un cadeau pour toi</a><p>Un petit monde créé avec amour.</p><a class="back-top" href="#accueil">Retour en haut ↑</a></footer>
-
-  <dialog id="media-dialog" class="media-dialog" aria-label="Aperçu du souvenir"><button class="dialog-close" type="button" aria-label="Fermer">×</button><div id="dialog-content"></div></dialog>
-  <div id="live-message" class="sr-only" aria-live="polite"></div>
+  <div class="audio-dock" id="audio-dock" hidden>
+    <button type="button" id="audio-toggle" aria-label="Mettre la musique en pause" aria-pressed="true"><span class="audio-icon" aria-hidden="true">♫</span><span id="audio-label">La chanson de la surprise</span><span class="audio-state" id="audio-state" aria-hidden="true">Ⅱ</span></button>
+  </div>
+  <div class="sr-only" id="live-message" aria-live="polite"></div>
 </body>
 </html>
