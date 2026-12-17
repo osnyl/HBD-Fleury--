@@ -5,9 +5,9 @@ Site statique en français, pensé d’abord pour le téléphone. Il présente u
 ## Parcours
 
 1. Photo d’ouverture et extrait du poème qui s’écrit à l’écran.
-2. Compte à rebours de trois secondes, que l’on peut passer.
+2. Question « T’es prête ? 🥰😉 » puis compte à rebours de trois secondes.
 3. Galaxie originale en particules avec HBD, cœur lumineux et photos en orbite.
-4. Poème complet dans un grand cadre; le défilement de page permet de lire la suite, avec une grande signature.
+4. Poème complet sur une page ouverte, décorée aux coins; le défilement de page permet de lire la suite, avec une grande signature.
 5. Devinette dont la bonne réponse — 52 — déverrouille la scène famille et lance sa chanson.
 
 Le cadenas de la dernière étape est un jeu, pas une protection pour du contenu confidentiel. Les chansons démarrent après une action de la personne, conformément aux règles des navigateurs mobiles, et passent sans étiquette ni commande musicale visible.

@@ -9,18 +9,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Parisienne&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=journey-4">
+  <link rel="stylesheet" href="style.css?v=journey-5">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-  <script src="content.js?v=journey-4" defer></script>
-  <script src="app.js?v=journey-4" defer></script>
+  <script src="content.js?v=journey-5" defer></script>
+  <script src="app.js?v=journey-5" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#story">Aller à la surprise</a>
   <header class="story-header">
     <a class="wordmark" href="#accueil" aria-label="Revenir au début"><span class="wordmark-dot" aria-hidden="true"></span> Pour Maman <span class="age-mark">52</span></a>
     <div class="progress-wrap" aria-label="Progression de la surprise">
-      <span class="progress-label" id="progress-label">Étape 1 sur 5</span>
-      <div class="progress-track" id="progress-track" aria-hidden="true">
+      <div class="progress-track" id="progress-track" role="progressbar" aria-label="Progression de la surprise" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1">
         <span class="is-current"></span><span></span><span></span><span></span><span></span>
       </div>
     </div>
@@ -45,11 +44,8 @@
     </section>
 
     <section class="story-step countdown-stage" data-step="compte-a-rebours" aria-labelledby="countdown-title" hidden>
-      <p class="eyebrow"><span></span> Tout est prêt</p>
-      <h1 id="countdown-title">Ta surprise arrive…</h1>
+      <h1 id="countdown-title">T’es prête ? 🥰😉</h1>
       <div class="countdown-number" id="countdown-number" aria-live="assertive">3</div>
-      <p class="countdown-note">Un petit instant pour entrer dans ton univers.</p>
-      <button class="text-button" type="button" data-go="galaxie">Passer le compte à rebours</button>
     </section>
 
     <section class="story-step galaxy-stage" data-step="galaxie" aria-labelledby="galaxy-title" hidden>
@@ -74,8 +70,10 @@
     <section class="story-step message-stage" data-step="message" aria-labelledby="poem-title" hidden>
       <p class="eyebrow"><span></span> Étape 3 · Quelques mots du cœur</p>
       <article class="poem-frame">
-        <span class="frame-sparkle sparkle-left" aria-hidden="true">✦</span>
-        <span class="frame-sparkle sparkle-right" aria-hidden="true">✦</span>
+        <span class="poem-corner corner-top-left" aria-hidden="true">✧</span>
+        <span class="poem-corner corner-top-right" aria-hidden="true">✧</span>
+        <span class="poem-corner corner-bottom-left" aria-hidden="true">✧</span>
+        <span class="poem-corner corner-bottom-right" aria-hidden="true">✧</span>
         <p class="poem-label">Une lettre pour Maman</p>
         <h1 class="poem-title" id="poem-title">🌹 Maman, mon premier amour,<br>ma plus grande force</h1>
         <p class="poem-read-hint">Fais défiler la page pour lire tout le poème ↓</p>

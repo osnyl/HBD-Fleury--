@@ -4,8 +4,8 @@
   const $ = (selector, root = document) => root.querySelector(selector);
   const steps = [...document.querySelectorAll('[data-step]')];
   const stepNames = steps.map(step => step.dataset.step);
-  const progressLabel = $('#progress-label');
-  const progressBars = [...$('#progress-track').children];
+  const progressTrack = $('#progress-track');
+  const progressBars = [...progressTrack.children];
   const typedIntro = $('#typed-intro');
   const beginButton = $('#begin-surprise');
   const familyForm = $('#family-riddle-form');
@@ -45,7 +45,7 @@
     });
     const mainStep = name === 'compte-a-rebours' ? 'accueil' : name;
     const progressIndex = ['accueil', 'galaxie', 'message', 'enigme', 'famille'].indexOf(mainStep);
-    progressLabel.textContent = `Étape ${progressIndex + 1} sur 5`;
+    progressTrack.setAttribute('aria-valuenow', String(progressIndex + 1));
     progressBars.forEach((bar, i) => {
       bar.classList.toggle('is-current', i === progressIndex);
       bar.classList.toggle('is-done', i < progressIndex);
