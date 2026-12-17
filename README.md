@@ -1,6 +1,6 @@
-# Surprise d’anniversaire — 52 ans
+# HBD Mamounette
 
-Site statique en français, pensé d’abord pour le téléphone. Il présente une histoire interactive en cinq scènes, avec un court compte à rebours entre l’accueil et la surprise 3D.
+Site statique public en français, pensé d’abord pour le téléphone. Il présente une histoire interactive en sept scènes principales, avec un court compte à rebours entre l’accueil et la surprise 3D.
 
 ## Parcours
 
@@ -9,8 +9,10 @@ Site statique en français, pensé d’abord pour le téléphone. Il présente u
 3. Galaxie originale en particules avec HBD, cœur lumineux et photos en orbite.
 4. Poème complet sur une page ouverte, décorée aux coins; le défilement de page permet de lire la suite, avec une grande signature.
 5. Devinette dont la bonne réponse — 52 — déverrouille la scène famille et lance sa chanson.
+6. Après les photos de famille, une question décorée propose Osnyl, Marie Christia ou « Nous deux » : Marie Christia et « Nous deux » s’échappent, tandis qu’Osnyl ouvre la conclusion.
+7. Message final complice, avec le rappel de l’achat du PC.
 
-Le cadenas de la dernière étape est un jeu, pas une protection pour du contenu confidentiel. Les chansons démarrent après une action de la personne, conformément aux règles des navigateurs mobiles, et passent sans étiquette ni commande musicale visible.
+La devinette et la question finale sont des jeux, pas des protections pour du contenu confidentiel. Les chansons démarrent après une action de la personne, conformément aux règles des navigateurs mobiles, et passent sans étiquette ni commande musicale visible.
 
 ## Fichiers principaux
 
@@ -38,7 +40,7 @@ assets/
 
 Ajoute les chemins dans `content.js` pour afficher de nouveaux médias. Les originaux photo JPG restent conservés; les versions WebP servent à alléger les pages.
 
-La dernière scène montre actuellement trois portraits individuels. Aucune photo de groupe réunissant la mère, la sœur et Osnyl n’a été déposée; les personnes représentées n’ont pas encore été identifiées.
+La scène famille montre actuellement trois portraits individuels. Aucune photo de groupe réunissant la mère, la sœur et Osnyl n’a été déposée; les personnes représentées n’ont pas encore été identifiées.
 
 ## Tester localement
 

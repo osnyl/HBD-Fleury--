@@ -11,9 +11,11 @@ Créer pour la mère d’Osnyl une surprise personnelle, émouvante et pensée d
 3. **Surprise 3D :** galaxie en particules, cœur lumineux et HBD de la création originale. Les photos tournent autour de la scène avec quelques effets festifs. La chanson démarre après l’action de la personne.
 4. **Poème :** scène dédiée avec le poème dans un cadre agréable, sa chanson et la signature « Joyeux anniversaire pour tes 52 ans ! » grande et centrée au bas du cadre.
 5. **Devinette / mot de passe :** poser la question « Dans 22 ans, j’aurai le double de l’âge que j’avais il y a 15 ans. Quel âge ai-je aujourd’hui ? ». La réponse attendue est 52; accepter « 52 ans » aussi. Une mauvaise réponse garde l’accès famille verrouillé.
-6. **Famille :** après la bonne réponse, ouvrir la dernière scène et lancer sa chanson. La photo souhaitée réunissant la mère, la sœur et Osnyl n’a pas encore été fournie; trois portraits distincts sont utilisés provisoirement.
+6. **Famille :** après la bonne réponse, ouvrir la scène famille et lancer sa chanson. La photo souhaitée réunissant la mère, la sœur et Osnyl n’a pas encore été fournie; trois portraits distincts sont utilisés provisoirement.
+7. **Question finale :** après les photos, demander qui a fait le meilleur cadeau et qui elle aime le plus. Les options sont Osnyl, Marie Christia et « Nous deux »; les deux dernières s’échappent, tandis qu’Osnyl ouvre la conclusion.
+8. **Conclusion :** féliciter Maman avec humour, rappeler qu’elle les aime tous les deux et terminer par le clin d’œil à l’achat du PC.
 
-Le compte à rebours est une transition, pas un jalon de progression. L’indicateur du site compte les cinq scènes principales. La commande audio permet de mettre en pause ou de reprendre la musique. Les animations respectent la préférence de réduction des mouvements de l’appareil.
+Le compte à rebours est une transition, pas un jalon de progression. L’indicateur du site compte les sept scènes principales. Le titre public de la page et de son aperçu de partage est « HBD Mamounette ». La commande audio permet de mettre en pause ou de reprendre la musique. Les animations respectent la préférence de réduction des mouvements de l’appareil.
 
 Le verrou de la devinette est ludique et côté navigateur; il ne protège pas un contenu confidentiel contre quelqu’un qui inspecterait le code source.
 

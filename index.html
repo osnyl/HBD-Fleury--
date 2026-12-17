@@ -4,23 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101317">
-  <meta name="description" content="Une surprise d’anniversaire en plusieurs étapes, préparée avec amour.">
-  <title>Une surprise pour Maman — 52 ans</title>
+  <meta name="description" content="HBD Mamounette — une surprise d’anniversaire préparée avec amour.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="HBD Mamounette">
+  <meta property="og:description" content="Une surprise d’anniversaire pour Maman, préparée avec amour.">
+  <meta property="og:url" content="https://osnyl.github.io/Maman/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="HBD Mamounette">
+  <meta name="twitter:description" content="Une surprise d’anniversaire pour Maman, préparée avec amour.">
+  <title>HBD Mamounette</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Parisienne&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=journey-6">
+  <link rel="stylesheet" href="style.css?v=journey-7">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-  <script src="content.js?v=journey-6" defer></script>
-  <script src="app.js?v=journey-6" defer></script>
+  <script src="content.js?v=journey-7" defer></script>
+  <script src="app.js?v=journey-7" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#story">Aller à la surprise</a>
   <header class="story-header">
-    <a class="wordmark" href="#accueil" aria-label="Revenir au début"><span class="wordmark-dot" aria-hidden="true"></span> Pour Maman <span class="age-mark">52</span></a>
     <div class="progress-wrap" aria-label="Progression de la surprise">
-      <div class="progress-track" id="progress-track" role="progressbar" aria-label="Progression de la surprise" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1">
-        <span class="is-current"></span><span></span><span></span><span></span><span></span>
+      <div class="progress-track" id="progress-track" role="progressbar" aria-label="Progression de la surprise" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1">
+        <span class="is-current"></span><span></span><span></span><span></span><span></span><span></span><span></span>
       </div>
     </div>
   </header>
@@ -50,7 +56,7 @@
 
     <section class="story-step galaxy-stage" data-step="galaxie" aria-labelledby="galaxy-title" hidden>
       <div class="galaxy-heading">
-        <p class="eyebrow"><span></span> Étape 2 · La surprise</p>
+        <p class="eyebrow"><span></span> La surprise</p>
         <h1 id="galaxy-title">Un univers <em>rien qu’à toi</em></h1>
       </div>
       <div class="galaxy-scene" id="galaxy-scene" role="img" aria-label="Une galaxie animée avec des photos en orbite">
@@ -68,7 +74,7 @@
     </section>
 
     <section class="story-step message-stage" data-step="message" aria-labelledby="poem-title" hidden>
-      <p class="eyebrow"><span></span> Étape 3 · Quelques mots du cœur</p>
+      <p class="eyebrow"><span></span> Quelques mots du cœur</p>
       <article class="poem-frame">
         <span class="poem-corner corner-top-left" aria-hidden="true">✧</span>
         <span class="poem-corner corner-top-right" aria-hidden="true">✧</span>
@@ -94,7 +100,7 @@
 
     <section class="story-step riddle-stage" data-step="enigme" aria-labelledby="riddle-title" hidden>
       <div class="riddle-card" id="riddle-card">
-        <p class="eyebrow"><span></span> Étape 4 · La dernière clé</p>
+          <p class="eyebrow"><span></span> La dernière clé</p>
         <div class="riddle-lock" aria-hidden="true">✧</div>
         <h1 id="riddle-title">Une petite devinette</h1>
         <p class="riddle-prompt">Dans 22 ans, j’aurai le double de l’âge que j’avais il y a 15 ans. Quel âge ai-je aujourd’hui ?</p>
@@ -114,15 +120,42 @@
 
     <section class="story-step family-stage" data-step="famille" aria-labelledby="family-title" hidden>
       <div class="family-heading">
-        <p class="eyebrow"><span></span> Étape 5 · Notre famille</p>
+        <p class="eyebrow"><span></span> Notre famille</p>
         <h1 id="family-title">Les visages de <em>ton histoire</em></h1>
         <p class="family-note">Quelques portraits réunis pour finir cette surprise en famille.</p>
       </div>
       <div class="family-gallery" id="family-gallery" aria-label="Portraits de famille"></div>
       <div class="family-signoff"><span aria-hidden="true">♡</span><p>Avec tout notre amour</p></div>
       <div class="stage-actions">
+        <button class="story-button" type="button" data-go="jeu-final">La dernière question <span aria-hidden="true">→</span></button>
         <button class="story-button" type="button" data-go="accueil">Revoir la surprise <span aria-hidden="true">↺</span></button>
         <button class="back-button" type="button" data-go="message">Retour au poème</button>
+      </div>
+    </section>
+
+    <section class="story-step choice-stage" data-step="jeu-final" aria-labelledby="final-question-title" hidden>
+      <div class="choice-card">
+        <span class="choice-sparkle sparkle-one" aria-hidden="true">✦</span>
+        <span class="choice-sparkle sparkle-two" aria-hidden="true">✧</span>
+        <p class="eyebrow"><span></span> Une dernière question</p>
+        <h1 id="final-question-title">Qui a fait le meilleur cadeau et qui aimes-tu le plus ?</h1>
+        <div class="answer-play-area" id="answer-play-area" aria-label="Choisis une réponse">
+          <button class="answer-choice answer-choice-correct" type="button" data-answer="correct">Osnyl</button>
+          <button class="answer-choice" type="button" data-answer="run">Marie Christia</button>
+          <button class="answer-choice" type="button" data-answer="run">Nous deux</button>
+        </div>
+        <p class="game-feedback" id="game-feedback" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="story-step ending-stage" data-step="message-final" aria-labelledby="ending-title" hidden>
+      <div class="ending-card">
+        <span class="ending-heart" aria-hidden="true">♡</span>
+        <p class="eyebrow"><span></span> Voilà !</p>
+        <h1 id="ending-title">Bonne réponse !</h1>
+        <p class="ending-message">Mais je sais que tu nous aimes tous les deux 😆🙃🙃🙃</p>
+        <p class="pc-reminder">Et n’oublie pas l’achat de mon PC !</p>
+        <button class="story-button" type="button" data-go="famille">Revoir les photos <span aria-hidden="true">↺</span></button>
       </div>
     </section>
   </main>

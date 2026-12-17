@@ -19,6 +19,8 @@
   let animationFrame = 0;
   let galaxyActive = false;
   let familyUnlocked = false;
+  let familySeen = false;
+  let finaleUnlocked = false;
   try { familyUnlocked = sessionStorage.getItem('hbd-family-unlocked') === '1'; } catch (error) {}
 
   function announce(message) {
@@ -35,7 +37,14 @@
     if (name === 'famille' && !familyUnlocked) {
       name = 'enigme';
       if (location.hash !== '#enigme') history.replaceState({ step: name }, '', '#enigme');
+    } else if (name === 'jeu-final' && !familySeen) {
+      name = familyUnlocked ? 'famille' : 'enigme';
+      if (location.hash !== `#${name}`) history.replaceState({ step: name }, '', `#${name}`);
+    } else if (name === 'message-final' && !finaleUnlocked) {
+      name = familySeen ? 'jeu-final' : familyUnlocked ? 'famille' : 'enigme';
+      if (location.hash !== `#${name}`) history.replaceState({ step: name }, '', `#${name}`);
     }
+    if (name === 'famille') familySeen = true;
     if (document.body.dataset.step === 'compte-a-rebours' && name !== 'compte-a-rebours' && name !== 'galaxie' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }
@@ -47,7 +56,7 @@
       section.setAttribute('aria-hidden', String(!active));
     });
     const mainStep = name === 'compte-a-rebours' ? 'accueil' : name;
-    const progressIndex = ['accueil', 'galaxie', 'message', 'enigme', 'famille'].indexOf(mainStep);
+    const progressIndex = ['accueil', 'galaxie', 'message', 'enigme', 'famille', 'jeu-final', 'message-final'].indexOf(mainStep);
     progressTrack.setAttribute('aria-valuenow', String(progressIndex + 1));
     progressBars.forEach((bar, i) => {
       bar.classList.toggle('is-current', i === progressIndex);
@@ -167,6 +176,55 @@
     playTrack('famille');
     countdownTimer = setTimeout(() => showStep('famille'), 650);
   });
+
+  const answerPlayArea = $('#answer-play-area');
+  const gameFeedback = $('#game-feedback');
+  if (answerPlayArea) {
+    const correctAnswer = answerPlayArea.querySelector('[data-answer="correct"]');
+    const evadeAnswer = (button, event) => {
+      event?.preventDefault();
+      event?.stopPropagation();
+      const width = button.offsetWidth;
+      const height = button.offsetHeight;
+      button.classList.add('is-evading');
+      button.style.position = 'absolute';
+      const areaRect = answerPlayArea.getBoundingClientRect();
+      const safeRect = correctAnswer.getBoundingClientRect();
+      const safe = {
+        left: safeRect.left - areaRect.left - 16,
+        right: safeRect.right - areaRect.left + 16,
+        top: safeRect.top - areaRect.top - 12,
+        bottom: safeRect.bottom - areaRect.top + 12
+      };
+      const maxLeft = Math.max(0, answerPlayArea.clientWidth - width);
+      const maxTop = Math.max(0, answerPlayArea.clientHeight - height);
+      const pointer = event && Number.isFinite(event.clientX) ? {
+        x: event.clientX - areaRect.left,
+        y: event.clientY - areaRect.top
+      } : null;
+      let left = 0, top = 0;
+      for (let attempt = 0; attempt < 30; attempt++) {
+        left = Math.random() * maxLeft;
+        top = Math.random() * maxTop;
+        const overlapsCorrect = !(left + width < safe.left || left > safe.right || top + height < safe.top || top > safe.bottom);
+        const overlapsPointer = pointer && !(left + width < pointer.x - 18 || left > pointer.x + 18 || top + height < pointer.y - 18 || top > pointer.y + 18);
+        if (!overlapsCorrect && !overlapsPointer) break;
+      }
+      button.style.left = `${left}px`;
+      button.style.top = `${top}px`;
+      gameFeedback.textContent = 'Hé hé… attrape-moi !';
+    };
+
+    answerPlayArea.querySelectorAll('[data-answer="run"]').forEach(button => {
+      button.addEventListener('pointerenter', event => evadeAnswer(button, event));
+      button.addEventListener('pointerdown', event => evadeAnswer(button, event));
+      button.addEventListener('click', event => evadeAnswer(button, event));
+    });
+    correctAnswer.addEventListener('click', () => {
+      finaleUnlocked = true;
+      showStep('message-final');
+    });
+  }
 
   window.addEventListener('popstate', () => showStep(currentStepFromUrl(), false));
   window.addEventListener('hashchange', () => {
