@@ -31,6 +31,7 @@
 .ending-heart{display:block;margin:0 auto 12px;color:#f19ab2;font:4.5rem/1 var(--serif);animation:ending-pulse 1.8s ease-in-out infinite}
 @keyframes ending-pulse{50%{transform:scale(1.13);text-shadow:0 0 28px #ef8ea777}}
 .ending-message{max-width:580px;margin:22px auto;color:#f0e4d7;font:clamp(1.2rem,3vw,1.65rem)/1.55 var(--serif)}
+.ending-signature{margin:16px auto 4px;color:var(--gold);font:clamp(2.3rem,7vw,3.7rem)/1 var(--script);text-shadow:0 3px 25px #dfbf9244}
 .pc-reminder{display:inline-block;margin:13px auto 25px;padding:14px 20px;border:1px solid #dfbf925c;background:#dfbf9210;color:#f0d7ad;font:600 clamp(1rem,2.5vw,1.18rem)/1.45 var(--sans)}
 .ending-card .story-button{display:flex;width:max-content;max-width:100%;margin:0 auto}
 @media(max-width:760px){.choice-stage,.ending-stage{min-height:calc(100svh - 68px);padding:18px 12px 30px}.choice-card,.ending-card{padding:48px 22px}.choice-card h1,.ending-card h1{font-size:clamp(2rem,8vw,2.7rem)}.answer-play-area{min-height:215px;grid-auto-rows:minmax(60px,auto);gap:10px;margin-top:23px}.answer-choice{min-height:54px;padding:10px 9px;font-size:.92rem}.sparkle-one{top:19px;left:20px}.sparkle-two{right:20px;bottom:23px}.ending-heart{font-size:3.8rem}}
