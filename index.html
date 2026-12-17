@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Parisienne&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=journey-3">
+  <link rel="stylesheet" href="style.css?v=journey-4">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-  <script src="content.js?v=journey-3" defer></script>
-  <script src="app.js?v=journey-3" defer></script>
+  <script src="content.js?v=journey-4" defer></script>
+  <script src="app.js?v=journey-4" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#story">Aller à la surprise</a>
@@ -56,7 +56,6 @@
       <div class="galaxy-heading">
         <p class="eyebrow"><span></span> Étape 2 · La surprise</p>
         <h1 id="galaxy-title">Un univers <em>rien qu’à toi</em></h1>
-        <p>Des souvenirs tournent autour de toi, portés par la musique.</p>
       </div>
       <div class="galaxy-scene" id="galaxy-scene" role="img" aria-label="Une galaxie animée avec des photos en orbite">
         <div id="galaxy-container" aria-hidden="true"></div>
@@ -79,6 +78,7 @@
         <span class="frame-sparkle sparkle-right" aria-hidden="true">✦</span>
         <p class="poem-label">Une lettre pour Maman</p>
         <h1 class="poem-title" id="poem-title">🌹 Maman, mon premier amour,<br>ma plus grande force</h1>
+        <p class="poem-read-hint">Fais défiler la page pour lire tout le poème ↓</p>
         <div class="poem-divider" aria-hidden="true"></div>
         <div class="poem-scroll" id="poem-scroll" tabindex="0" aria-label="Poème">
           <p class="poem-copy" id="poem-copy">Le poème se prépare…</p>
@@ -129,9 +129,6 @@
     </section>
   </main>
 
-  <div class="audio-dock" id="audio-dock" hidden>
-    <button type="button" id="audio-toggle" aria-label="Mettre la musique en pause" aria-pressed="true"><span class="audio-icon" aria-hidden="true">♫</span><span id="audio-label">La chanson de la surprise</span><span class="audio-state" id="audio-state" aria-hidden="true">Ⅱ</span></button>
-  </div>
   <div class="sr-only" id="live-message" aria-live="polite"></div>
 </body>
 </html>

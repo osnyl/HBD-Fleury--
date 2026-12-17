@@ -12,10 +12,6 @@
   const familyAnswer = $('#family-answer');
   const riddleFeedback = $('#riddle-feedback');
   const audio = new Audio();
-  const audioDock = $('#audio-dock');
-  const audioToggle = $('#audio-toggle');
-  const audioLabel = $('#audio-label');
-  const audioState = $('#audio-state');
   const liveMessage = $('#live-message');
   let currentTrack = null;
   let countdownTimer = null;
@@ -84,13 +80,6 @@
     typingTimer = setTimeout(typeNext, 450);
   }
 
-  function updateAudioButton() {
-    const playing = !audio.paused && !audio.ended;
-    audioToggle.setAttribute('aria-pressed', String(playing));
-    audioToggle.setAttribute('aria-label', playing ? 'Mettre la musique en pause' : 'Reprendre la musique');
-    audioState.textContent = playing ? 'Ⅱ' : '▶';
-  }
-
   function playTrack(key) {
     const track = content.songs?.[key];
     if (!track?.src) return;
@@ -99,16 +88,10 @@
       audio.src = track.src;
       audio.load();
       currentTrack = key;
-      audioLabel.textContent = track.title || 'Musique';
     }
-    audioDock.hidden = false;
     const playback = audio.play();
-    updateAudioButton();
     if (playback && typeof playback.catch === 'function') {
-      playback.catch(() => {
-        updateAudioButton();
-        announce('La lecture audio n’a pas démarré. Appuie sur le bouton musique pour réessayer.');
-      });
+      playback.catch(() => announce('La lecture audio n’a pas démarré.'));
     }
   }
 
@@ -173,17 +156,6 @@
     const requested = currentStepFromUrl();
     if (document.body.dataset.step !== requested) showStep(requested, false);
   });
-  audioToggle.addEventListener('click', () => {
-    if (!currentTrack) return;
-    if (audio.paused) {
-      const playback = audio.play();
-      if (playback?.catch) playback.catch(() => announce('Impossible de reprendre la musique.'));
-    } else audio.pause();
-    updateAudioButton();
-  });
-  audio.addEventListener('play', updateAudioButton);
-  audio.addEventListener('pause', updateAudioButton);
-  audio.addEventListener('ended', updateAudioButton);
   audio.addEventListener('error', () => announce('Ce fichier audio ne peut pas être lu.'));
 
   const openingPhoto = $('#opening-photo');

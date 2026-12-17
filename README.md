@@ -7,10 +7,10 @@ Site statique en français, pensé d’abord pour le téléphone. Il présente u
 1. Photo d’ouverture et extrait du poème qui s’écrit à l’écran.
 2. Compte à rebours de trois secondes, que l’on peut passer.
 3. Galaxie originale en particules avec HBD, cœur lumineux et photos en orbite.
-4. Poème complet dans un cadre, sa chanson et une grande signature.
+4. Poème complet dans un grand cadre; le défilement de page permet de lire la suite, avec une grande signature.
 5. Devinette dont la bonne réponse — 52 — déverrouille la scène famille et lance sa chanson.
 
-Le cadenas de la dernière étape est un jeu, pas une protection pour du contenu confidentiel. La musique démarre après une action de la personne, conformément aux règles des navigateurs mobiles. Une commande permet de la mettre en pause ou de la reprendre.
+Le cadenas de la dernière étape est un jeu, pas une protection pour du contenu confidentiel. Les chansons démarrent après une action de la personne, conformément aux règles des navigateurs mobiles, et passent sans étiquette ni commande musicale visible.
 
 ## Fichiers principaux
 
