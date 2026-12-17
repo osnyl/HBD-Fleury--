@@ -8,6 +8,9 @@
   const progressBars = [...$('#progress-track').children];
   const typedIntro = $('#typed-intro');
   const beginButton = $('#begin-surprise');
+  const familyForm = $('#family-riddle-form');
+  const familyAnswer = $('#family-answer');
+  const riddleFeedback = $('#riddle-feedback');
   const audio = new Audio();
   const audioDock = $('#audio-dock');
   const audioToggle = $('#audio-toggle');
@@ -19,6 +22,8 @@
   let typingTimer = null;
   let animationFrame = 0;
   let galaxyActive = false;
+  let familyUnlocked = false;
+  try { familyUnlocked = sessionStorage.getItem('hbd-family-unlocked') === '1'; } catch (error) {}
 
   function announce(message) {
     liveMessage.textContent = message;
@@ -31,6 +36,10 @@
 
   function showStep(name, push = true) {
     if (!stepNames.includes(name)) name = 'accueil';
+    if (name === 'famille' && !familyUnlocked) {
+      name = 'enigme';
+      if (location.hash !== '#enigme') history.replaceState({ step: name }, '', '#enigme');
+    }
     clearTimeout(countdownTimer);
     countdownTimer = null;
     steps.forEach(section => {
@@ -39,8 +48,8 @@
       section.setAttribute('aria-hidden', String(!active));
     });
     const mainStep = name === 'compte-a-rebours' ? 'accueil' : name;
-    const progressIndex = ['accueil', 'galaxie', 'message', 'famille'].indexOf(mainStep);
-    progressLabel.textContent = `Étape ${progressIndex + 1} sur 4`;
+    const progressIndex = ['accueil', 'galaxie', 'message', 'enigme', 'famille'].indexOf(mainStep);
+    progressLabel.textContent = `Étape ${progressIndex + 1} sur 5`;
     progressBars.forEach((bar, i) => {
       bar.classList.toggle('is-current', i === progressIndex);
       bar.classList.toggle('is-done', i < progressIndex);
@@ -134,6 +143,29 @@
     } else {
       showStep(destination);
     }
+  });
+
+  familyForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const answer = familyAnswer.value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const accepted = ['52', '52ans', 'cinquantedeux', 'cinquantedeuxans'];
+    if (!accepted.includes(answer)) {
+      riddleFeedback.dataset.state = 'error';
+      riddleFeedback.textContent = 'Ce n’est pas encore la bonne réponse. Réessaie !';
+      const card = $('#riddle-card');
+      card.classList.remove('is-shaking');
+      void card.offsetWidth;
+      card.classList.add('is-shaking');
+      familyAnswer.select();
+      return;
+    }
+    familyUnlocked = true;
+    try { sessionStorage.setItem('hbd-family-unlocked', '1'); } catch (error) {}
+    riddleFeedback.dataset.state = 'success';
+    riddleFeedback.textContent = 'Bravo ! La dernière page s’ouvre…';
+    $('#unlock-family').disabled = true;
+    playTrack('famille');
+    countdownTimer = setTimeout(() => showStep('famille'), 650);
   });
 
   window.addEventListener('popstate', () => showStep(currentStepFromUrl(), false));

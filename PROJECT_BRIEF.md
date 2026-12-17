@@ -2,33 +2,34 @@
 
 ## Intention
 
-Créer pour la mère d’Osnyl une surprise personnelle, émouvante et pensée d’abord pour le téléphone. Elle doit se découvrir comme une petite histoire interactive, avec de l’espace, des commandes simples et des animations légères.
+Créer pour la mère d’Osnyl une surprise personnelle, émouvante et pensée d’abord pour le téléphone. Elle se découvre comme une petite histoire interactive, avec de l’espace, des commandes simples et des animations légères.
 
-Le rendu à revoir suit cinq étapes successives. Les détails visuels pourront être modifiés après l’aperçu.
+## Chronologie
 
-## Chronologie à respecter
+1. **Accueil :** grande photo, extrait du poème qui s’écrit en police manuscrite, puis bouton « Découvre ta surprise ».
+2. **Compte à rebours :** court décompte avant la scène 3D, avec une commande pour le passer.
+3. **Surprise 3D :** galaxie en particules, cœur lumineux et HBD de la création originale. Les photos tournent autour de la scène avec quelques effets festifs. La chanson démarre après l’action de la personne.
+4. **Poème :** scène dédiée avec le poème dans un cadre agréable, sa chanson et la signature « Joyeux anniversaire pour tes 52 ans ! » grande et centrée au bas du cadre.
+5. **Devinette / mot de passe :** poser la question « Dans 22 ans, j’aurai le double de l’âge que j’avais il y a 15 ans. Quel âge ai-je aujourd’hui ? ». La réponse attendue est 52; accepter « 52 ans » aussi. Une mauvaise réponse garde l’accès famille verrouillé.
+6. **Famille :** après la bonne réponse, ouvrir la dernière scène et lancer sa chanson. La photo souhaitée réunissant la mère, la sœur et Osnyl n’a pas encore été fournie; trois portraits distincts sont utilisés provisoirement.
 
-1. **Accueil :** afficher la photo choisie en grand. Le texte s’écrit progressivement en police manuscrite. Le bouton « Découvre ta surprise » lance l’étape suivante.
-2. **Compte à rebours :** afficher un court décompte avant la scène 3D, avec une commande pour le passer.
-3. **Surprise 3D :** reprendre la galaxie en particules, le cœur lumineux et le HBD de la création d’origine. Faire orbiter les photos avec quelques petits effets festifs, sans compacter la scène. Jouer la chanson associée après l’action de la personne.
-4. **Poème :** ouvrir une étape dédiée avec le poème fourni dans un cadre agréable et sa chanson. Garder la signature « Joyeux anniversaire pour tes 52 ans ! » grande et centrée au bas du cadre.
-5. **Famille :** terminer avec les photos de famille et sa chanson. L’image souhaitée est une photo réunissant la mère, la sœur et Osnyl.
+Le compte à rebours est une transition, pas un jalon de progression. L’indicateur du site compte les cinq scènes principales. La commande audio permet de mettre en pause ou de reprendre la musique. Les animations respectent la préférence de réduction des mouvements de l’appareil.
 
-Chaque étape offre un chemin clair pour revenir en arrière. La commande audio permet de mettre en pause ou de reprendre la chanson. Les animations respectent la préférence de réduction des mouvements de l’appareil.
+Le verrou de la devinette est ludique et côté navigateur; il ne protège pas un contenu confidentiel contre quelqu’un qui inspecterait le code source.
 
 ## Médias disponibles et éléments restant à fournir
 
 - Six photos individuelles sont dans `assets/photos/` : un portrait d’ouverture, trois images pour la galaxie et deux images classées dans le dossier famille.
-- Trois chansons sont dans `assets/audio/`. Les fichiers sont des pistes AAC dans des conteneurs M4A; leur extension correspond désormais à leur format réel.
+- Trois chansons sont dans `assets/audio/`. Ce sont des pistes AAC dans des conteneurs M4A; l’extension correspond au format réel.
 - Le poème original est dans `assets/poems/maman-52-ans.txt`.
-- En attendant un texte d’accueil séparé, le site révèle les premières lignes du poème, sans en inventer d’autres.
-- Les photos présentes sont des portraits distincts. Aucune photo de groupe des trois personnes n’a été fournie. La dernière scène utilise donc provisoirement trois portraits, sans attribuer d’identité ou de rôle.
-- La police manuscrite actuelle est un choix provisoire; Osnyl peut transmettre une référence différente.
+- En attendant un texte d’accueil distinct, l’accueil révèle les premières lignes du poème, sans en inventer d’autres.
+- Aucune photo de groupe des trois personnes n’a été fournie. Les portraits de la dernière scène ne sont pas identifiés par rôle.
+- La police manuscrite actuelle est provisoire; Osnyl peut transmettre une référence différente.
 
 ## Fichiers et publication
 
 - Dépôt : [osnyl/HBD-Fleury--](https://github.com/osnyl/HBD-Fleury--)
 - Site GitHub Pages : <https://osnyl.github.io/HBD-Fleury--/>
-- `content.js` regroupe les textes, images et pistes de chaque étape.
-- `app.js` pilote l’écriture progressive, le compte à rebours, la navigation, l’audio et la galaxie.
-- `index.html` et `style.css` décrivent les cinq scènes et leur présentation mobile.
+- `content.js` regroupe les textes, images et pistes de chaque scène.
+- `app.js` pilote l’écriture progressive, le compte à rebours, le verrou de devinette, la navigation, l’audio et la galaxie.
+- `index.html` et `style.css` décrivent les scènes et leur présentation mobile.

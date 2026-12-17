@@ -9,19 +9,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Parisienne&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=journey-2">
+  <link rel="stylesheet" href="style.css?v=journey-3">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-  <script src="content.js?v=journey-2" defer></script>
-  <script src="app.js?v=journey-2" defer></script>
+  <script src="content.js?v=journey-3" defer></script>
+  <script src="app.js?v=journey-3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#story">Aller à la surprise</a>
   <header class="story-header">
     <a class="wordmark" href="#accueil" aria-label="Revenir au début"><span class="wordmark-dot" aria-hidden="true"></span> Pour Maman <span class="age-mark">52</span></a>
     <div class="progress-wrap" aria-label="Progression de la surprise">
-      <span class="progress-label" id="progress-label">Étape 1 sur 4</span>
+      <span class="progress-label" id="progress-label">Étape 1 sur 5</span>
       <div class="progress-track" id="progress-track" aria-hidden="true">
-        <span class="is-current"></span><span></span><span></span><span></span>
+        <span class="is-current"></span><span></span><span></span><span></span><span></span>
       </div>
     </div>
   </header>
@@ -89,14 +89,34 @@
         </footer>
       </article>
       <div class="stage-actions">
-        <button class="story-button" type="button" data-go="famille" data-track="famille">Continuer vers notre famille <span aria-hidden="true">→</span></button>
+        <button class="story-button" type="button" data-go="enigme">Répondre à la devinette <span aria-hidden="true">→</span></button>
         <button class="back-button" type="button" data-go="galaxie">Retour à la surprise</button>
+      </div>
+    </section>
+
+    <section class="story-step riddle-stage" data-step="enigme" aria-labelledby="riddle-title" hidden>
+      <div class="riddle-card" id="riddle-card">
+        <p class="eyebrow"><span></span> Étape 4 · La dernière clé</p>
+        <div class="riddle-lock" aria-hidden="true">✧</div>
+        <h1 id="riddle-title">Une petite devinette</h1>
+        <p class="riddle-prompt">Dans 22 ans, j’aurai le double de l’âge que j’avais il y a 15 ans. Quel âge ai-je aujourd’hui ?</p>
+        <form id="family-riddle-form" autocomplete="off">
+          <label for="family-answer">Ta réponse ouvre la page famille</label>
+          <div class="riddle-input-row">
+            <input id="family-answer" name="answer" type="text" inputmode="numeric" autocapitalize="off" maxlength="24" placeholder="Quel âge ?" aria-describedby="riddle-feedback" aria-label="Ta réponse à la devinette" required>
+            <button class="story-button" id="unlock-family" type="submit">Déverrouiller <span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+        <p class="riddle-feedback" id="riddle-feedback" aria-live="polite"></p>
+      </div>
+      <div class="stage-actions">
+        <button class="back-button" type="button" data-go="message">Retour au poème</button>
       </div>
     </section>
 
     <section class="story-step family-stage" data-step="famille" aria-labelledby="family-title" hidden>
       <div class="family-heading">
-        <p class="eyebrow"><span></span> Étape 4 · Notre famille</p>
+        <p class="eyebrow"><span></span> Étape 5 · Notre famille</p>
         <h1 id="family-title">Les visages de <em>ton histoire</em></h1>
         <p class="family-note">Quelques portraits réunis pour finir cette surprise en famille.</p>
       </div>

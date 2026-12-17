@@ -1,21 +1,22 @@
 # Surprise d’anniversaire — 52 ans
 
-Site statique en français, pensé d’abord pour le téléphone. Il présente une histoire interactive en quatre scènes principales, avec un court compte à rebours entre l’accueil et la scène 3D.
+Site statique en français, pensé d’abord pour le téléphone. Il présente une histoire interactive en cinq scènes, avec un court compte à rebours entre l’accueil et la surprise 3D.
 
 ## Parcours
 
 1. Photo d’ouverture et extrait du poème qui s’écrit à l’écran.
 2. Compte à rebours de trois secondes, que l’on peut passer.
 3. Galaxie originale en particules avec HBD, cœur lumineux et photos en orbite.
-4. Poème complet dans un cadre avec une grande signature, puis conclusion avec les portraits de famille.
+4. Poème complet dans un cadre, sa chanson et une grande signature.
+5. Devinette dont la bonne réponse — 52 — déverrouille la scène famille et lance sa chanson.
 
-La musique est associée à la scène 3D, au poème et à la conclusion. Chaque lecture démarre après une action de la personne pour respecter les règles audio des navigateurs mobiles. Les commandes permettent de mettre en pause ou de reprendre.
+Le cadenas de la dernière étape est un jeu, pas une protection pour du contenu confidentiel. La musique démarre après une action de la personne, conformément aux règles des navigateurs mobiles. Une commande permet de la mettre en pause ou de la reprendre.
 
 ## Fichiers principaux
 
 - `index.html` : les écrans de l’expérience et leurs commandes.
 - `style.css` : l’apparence responsive.
-- `app.js` : la navigation, l’effet d’écriture, le compte à rebours, l’audio et la scène 3D.
+- `app.js` : la navigation, l’effet d’écriture, le décompte, le contrôle de la devinette, l’audio et la scène 3D.
 - `content.js` : les photos, chansons et textes utilisés.
 - `PROJECT_BRIEF.md` : chronologie et décisions de passation.
 - `MEDIA_GUIDE.md` : emplacement et format des médias.
@@ -35,9 +36,9 @@ assets/
 └── poems/           # poèmes ou textes
 ```
 
-Ajoute les chemins dans `content.js` pour afficher de nouveaux médias. Les noms de fichier sans espaces facilitent le déploiement. Les originaux photo JPG restent conservés; les versions WebP servent à alléger les pages.
+Ajoute les chemins dans `content.js` pour afficher de nouveaux médias. Les originaux photo JPG restent conservés; les versions WebP servent à alléger les pages.
 
-La dernière scène présente actuellement trois portraits individuels. Aucune photo de groupe réunissant la mère, la sœur et Osnyl n’a été déposée; les personnes représentées sur les portraits n’ont pas encore été identifiées.
+La dernière scène montre actuellement trois portraits individuels. Aucune photo de groupe réunissant la mère, la sœur et Osnyl n’a été déposée; les personnes représentées n’ont pas encore été identifiées.
 
 ## Tester localement
 
