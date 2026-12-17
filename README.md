@@ -9,8 +9,8 @@ Site statique public en français, pensé d’abord pour le téléphone. Il pré
 3. Galaxie originale en particules avec HBD, cœur lumineux et photos en orbite.
 4. Poème complet sur une page ouverte, décorée aux coins; le défilement de page permet de lire la suite, avec une grande signature.
 5. Devinette dont la bonne réponse — 52 — déverrouille la scène famille et lance sa chanson.
-6. Après les photos de famille, une question décorée propose Osnyl, Marie Christia ou « Nous deux » : Marie Christia et « Nous deux » s’échappent, tandis qu’Osnyl ouvre la conclusion.
-7. Écran final complice avec la signature manuscrite « HBD Mamounette » — sur la page de fin, pas sur la photo — puis le rappel de l’achat du PC.
+6. Après les photos de famille, une question décorée propose Osnyl, Marie Christia ou « Nous deux » : Marie Christia et « Nous deux » s’échappent, tandis qu’Osnyl ouvre la conclusion. Le bouton « Revoir la surprise » a été retiré de cette scène.
+7. Écran final complice avec le rappel de l’achat du PC, puis la signature manuscrite « HBD Mamounette » tout à la fin — jamais sur la photo.
 
 La devinette et la question finale sont des jeux, pas des protections pour du contenu confidentiel. Les chansons démarrent après une action de la personne, conformément aux règles des navigateurs mobiles, et passent sans étiquette ni commande musicale visible.
 
