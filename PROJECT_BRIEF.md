@@ -7,7 +7,7 @@ Créer pour la mère d’Osnyl une surprise personnelle, émouvante et pensée d
 ## Chronologie
 
 1. **Accueil :** grande photo, extrait du poème qui s’écrit en police manuscrite, puis bouton « Découvre ta surprise ».
-2. **Compte à rebours :** afficher les heures, minutes et secondes avant le 18 décembre 2026 à 00:00, heure de Paris (UTC+1). Le cadeau reste verrouillé jusque-là; la chanson du poème accompagne l’attente. L’ancien « 3, 2, 1 » vocal est supprimé. L’heure est configurée dans `content.js` (`unlockAt`).
+2. **Aperçu temporaire :** la page « Tu es prête ? » joue `assets/audio/chanson_compte a rebours.mp3` pendant un décompte de trois secondes, puis ouvre la surprise. Pour rétablir le décompte jusqu’au 18 décembre 2026 à 00:00 (heure de Paris, UTC+1), mettre `previewCountdownSeconds` à `0` dans `content.js`; la date reste configurée dans `unlockAt`.
 3. **Surprise 3D :** galaxie en particules, cœur lumineux et HBD de la création originale. Les photos tournent autour de la scène avec quelques effets festifs. La chanson démarre après l’action de la personne.
 4. **Poème :** scène dédiée avec le poème dans un cadre agréable, sa chanson et la signature « Joyeux anniversaire pour tes 52 ans ! » grande et centrée au bas du cadre.
 5. **Devinette / mot de passe :** poser la question « Dans 22 ans, j’aurai le double de l’âge que j’avais il y a 15 ans. Quel âge ai-je aujourd’hui ? ». La réponse attendue est 52; accepter « 52 ans » aussi. Une mauvaise réponse garde l’accès famille verrouillé.

@@ -2,6 +2,8 @@
 window.SURPRISE_CONTENT = {
   // Déverrouillage à minuit le jour de l’anniversaire (heure de Paris, UTC+1).
   unlockAt: '2026-12-18T00:00:00+01:00',
+  // Aperçu temporaire demandé : mettre à 0 pour rétablir l’attente jusqu’au jour anniversaire.
+  previewCountdownSeconds: 3,
   opening: {
     photo: 'assets/photos/ouverture/photo-ouverture.webp',
     photoAlt: 'Portrait pour ouvrir la surprise',
@@ -20,6 +22,7 @@ window.SURPRISE_CONTENT = {
   songs: {
     galaxie: { src: 'assets/audio/galaxie/chanson-galaxie.m4a', title: 'La chanson de la surprise' },
     message: { src: 'assets/audio/message/chanson-message.m4a', title: 'La chanson du poème' },
+    compteARebours: { src: 'assets/audio/chanson_compte a rebours.mp3', title: 'La chanson du compte à rebours' },
     famille: { src: 'assets/audio/famille/chanson-famille.m4a', title: 'La chanson de la famille' }
   },
   poem: {

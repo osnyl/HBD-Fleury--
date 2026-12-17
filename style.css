@@ -50,3 +50,7 @@
 .countdown-note{margin:22px 0 0;color:var(--muted);font:italic clamp(1rem,2.5vw,1.25rem) var(--serif)}
 @media(max-width:520px){.countdown-stage{padding:28px 8px}.countdown-stage h1{font-size:clamp(1.9rem,8vw,2.5rem);margin-bottom:22px}.birthday-countdown{gap:7px;padding:14px 10px}.countdown-unit{gap:7px}.countdown-unit strong{min-height:82px;font-size:clamp(2.5rem,13vw,4rem)}.countdown-unit span{font-size:.63rem;letter-spacing:.1em}.countdown-colon{margin-top:17px;font-size:2rem}.countdown-note{margin-top:17px}}
 @media(prefers-reduced-motion:reduce){.countdown-colon{animation:none}}
+
+/* Aperçu temporaire du compte à rebours de trois secondes. */
+.countdown-stage.is-short-countdown .countdown-unit:nth-of-type(-n+2),.countdown-stage.is-short-countdown .countdown-colon{display:none}
+.countdown-stage.is-short-countdown .birthday-countdown{width:min(100%,260px)}

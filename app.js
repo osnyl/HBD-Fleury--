@@ -114,7 +114,31 @@
   }
 
   function startCountdown(playMusic = true) {
-    birthdayUnlocked = birthdayUnlocked || Date.now() >= unlockAt.getTime();
+    const previewSeconds = Number(content.previewCountdownSeconds) || 0;
+    if (previewSeconds > 0) {
+      const countdownStage = $('[data-step="compte-a-rebours"]');
+      countdownStage.classList.add('is-short-countdown');
+      birthdayUnlocked = true;
+      showStep('compte-a-rebours');
+      if (playMusic) playTrack('compteARebours');
+      const endsAt = Date.now() + previewSeconds * 1000;
+      const updatePreview = () => {
+        const left = Math.max(0, endsAt - Date.now());
+        if (left === 0) {
+          clearInterval(birthdayTickTimer);
+          birthdayTickTimer = null;
+          playTrack('galaxie');
+          showStep('galaxie');
+          return;
+        }
+        $('#countdown-seconds').textContent = String(Math.ceil(left / 1000)).padStart(2, '0');
+      };
+      updatePreview();
+      birthdayTickTimer = setInterval(updatePreview, 50);
+      return;
+    }
+    birthdayUnlocked = !Number.isNaN(unlockAt.getTime()) && Date.now() >= unlockAt.getTime();
+    $('[data-step="compte-a-rebours"]').classList.remove('is-short-countdown');
     if (birthdayUnlocked) {
       if (playMusic) playTrack('galaxie');
       showStep('galaxie');
@@ -128,6 +152,7 @@
         birthdayUnlocked = true;
         clearInterval(birthdayTickTimer);
         birthdayTickTimer = null;
+        playTrack('galaxie');
         showStep('galaxie');
         return;
       }
@@ -149,7 +174,7 @@
     const track = button.dataset.track;
     if (track) playTrack(track);
     if (destination === 'compte-a-rebours') {
-      // Démarrer la chanson du poème au premier geste, comme l’exigent les navigateurs mobiles.
+      // Lancer la piste de cette page à son arrivée, depuis le geste de l’utilisateur.
       startCountdown();
     } else {
       showStep(destination);
