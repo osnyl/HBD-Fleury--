@@ -5,7 +5,7 @@ Site statique public en français, pensé d’abord pour le téléphone. Il pré
 ## Parcours
 
 1. Photo d’ouverture et extrait du poème qui s’écrit à l’écran.
-2. Compte à rebours en heures, minutes et secondes jusqu’au 18 décembre 2026 à minuit, heure de Paris (UTC+1). L’accès aux autres scènes reste verrouillé avant l’heure; la chanson du poème accompagne l’attente. La chanson dédiée de trois secondes est conservée pour l’aperçu, mais celui-ci est désactivé.
+2. Compte à rebours en heures, minutes et secondes jusqu’au 18 décembre 2026 à minuit, heure de Paris (UTC+1). L’accès aux autres scènes reste verrouillé avant l’heure; la chanson du poème accompagne l’attente. La page « Tu es prête ? » joue la chanson dédiée pendant le compte à rebours de trois secondes, puis ouvre la galaxie.
 3. Galaxie originale en particules avec HBD, cœur lumineux et photos en orbite.
 4. Poème complet sur une page ouverte, décorée aux coins; le défilement de page permet de lire la suite, avec une grande signature.
 5. Devinette dont la bonne réponse — 52 — déverrouille la scène famille et lance sa chanson.

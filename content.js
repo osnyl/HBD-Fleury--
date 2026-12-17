@@ -2,8 +2,8 @@
 window.SURPRISE_CONTENT = {
   // Déverrouillage à minuit le jour de l’anniversaire (heure de Paris, UTC+1).
   unlockAt: '2026-12-18T00:00:00+01:00',
-  // Le décompte réel reste actif jusqu’à la date de déverrouillage.
-  previewCountdownSeconds: 0,
+  // Aperçu demandé : chanson et compte à rebours de trois secondes avant la surprise.
+  previewCountdownSeconds: 3,
   opening: {
     photo: 'assets/photos/ouverture/photo-ouverture.webp',
     photoAlt: 'Portrait pour ouvrir la surprise',
