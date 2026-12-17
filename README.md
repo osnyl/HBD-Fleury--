@@ -1,11 +1,11 @@
 # HBD Mamounette
 
-Site statique public en français, pensé d’abord pour le téléphone. Il présente une histoire interactive en sept scènes principales, avec un court compte à rebours entre l’accueil et la surprise 3D.
+Site statique public en français, pensé d’abord pour le téléphone. Il présente une histoire interactive en sept scènes principales, avec un compte à rebours jusqu’à l’ouverture du cadeau.
 
 ## Parcours
 
 1. Photo d’ouverture et extrait du poème qui s’écrit à l’écran.
-2. Question « T’es prête ? 🥰😉 » puis compte à rebours de trois secondes, annoncé par la voix française du navigateur (« Trois, deux, un »).
+2. Compte à rebours en heures, minutes et secondes jusqu’au 18 décembre 2026 à minuit, heure de Paris (UTC+1). L’accès aux autres scènes reste verrouillé avant l’heure; la chanson du poème accompagne l’attente et la voix du « 3, 2, 1 » a été supprimée.
 3. Galaxie originale en particules avec HBD, cœur lumineux et photos en orbite.
 4. Poème complet sur une page ouverte, décorée aux coins; le défilement de page permet de lire la suite, avec une grande signature.
 5. Devinette dont la bonne réponse — 52 — déverrouille la scène famille et lance sa chanson.

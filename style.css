@@ -37,3 +37,16 @@
 @media(max-width:760px){.choice-stage,.ending-stage{min-height:calc(100svh - 68px);padding:18px 12px 30px}.choice-card,.ending-card{padding:48px 22px}.choice-card h1,.ending-card h1{font-size:clamp(2rem,8vw,2.7rem)}.answer-play-area{min-height:215px;grid-auto-rows:minmax(60px,auto);gap:10px;margin-top:23px}.answer-choice{min-height:54px;padding:10px 9px;font-size:.92rem}.sparkle-one{top:19px;left:20px}.sparkle-two{right:20px;bottom:23px}.ending-heart{font-size:3.8rem}}
 @media(max-width:360px){.answer-play-area{gap:8px}.answer-choice{font-size:.84rem}.choice-card,.ending-card{padding-right:17px;padding-left:17px}}
 @media(prefers-reduced-motion:reduce){.choice-sparkle,.ending-heart{animation:none}}
+
+/* Compte à rebours jusqu’au jour de l’anniversaire. */
+.countdown-stage>.eyebrow{justify-content:center;margin-bottom:12px}
+.countdown-stage h1{max-width:760px;margin:0 0 26px;font:500 clamp(2rem,5vw,3.7rem)/1.15 var(--serif);letter-spacing:-.035em}
+.birthday-countdown{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,22px);width:min(100%,760px);padding:clamp(18px,4vw,34px);border:1px solid #dfbf9278;background:radial-gradient(ellipse at 50% 0%,#79485436,transparent 58%),linear-gradient(145deg,#1c2022,#111619 72%,#1c1919);box-shadow:0 28px 90px #0007}
+.countdown-unit{display:flex;min-width:0;flex:1;flex-direction:column;align-items:center;gap:9px}
+.countdown-unit strong{display:grid;place-items:center;width:100%;min-height:clamp(92px,16vw,148px);border:1px solid #dfbf9255;background:#0d1114;color:var(--gold);font:500 clamp(3.2rem,9vw,6.6rem)/1 var(--serif);font-variant-numeric:tabular-nums;text-shadow:0 0 34px #dfbf9255}
+.countdown-unit span{color:var(--muted);font-size:clamp(.72rem,1.5vw,.9rem);font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+.countdown-colon{align-self:flex-start;margin-top:clamp(17px,4vw,38px);color:var(--rose);font:500 clamp(2rem,6vw,4rem)/1 var(--serif);animation:colon-glow 1.4s ease-in-out infinite}
+@keyframes colon-glow{50%{opacity:.4}}
+.countdown-note{margin:22px 0 0;color:var(--muted);font:italic clamp(1rem,2.5vw,1.25rem) var(--serif)}
+@media(max-width:520px){.countdown-stage{padding:28px 8px}.countdown-stage h1{font-size:clamp(1.9rem,8vw,2.5rem);margin-bottom:22px}.birthday-countdown{gap:7px;padding:14px 10px}.countdown-unit{gap:7px}.countdown-unit strong{min-height:82px;font-size:clamp(2.5rem,13vw,4rem)}.countdown-unit span{font-size:.63rem;letter-spacing:.1em}.countdown-colon{margin-top:17px;font-size:2rem}.countdown-note{margin-top:17px}}
+@media(prefers-reduced-motion:reduce){.countdown-colon{animation:none}}

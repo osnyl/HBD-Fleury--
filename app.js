@@ -16,8 +16,11 @@
   let currentTrack = null;
   let countdownTimer = null;
   let typingTimer = null;
+  let birthdayTickTimer = null;
   let animationFrame = 0;
   let galaxyActive = false;
+  const unlockAt = new Date(content.unlockAt || '2026-12-18T00:00:00+01:00');
+  let birthdayUnlocked = !Number.isNaN(unlockAt.getTime()) && Date.now() >= unlockAt.getTime();
   let familyUnlocked = false;
   let familySeen = false;
   let finaleUnlocked = false;
@@ -34,6 +37,10 @@
 
   function showStep(name, push = true) {
     if (!stepNames.includes(name)) name = 'accueil';
+    birthdayUnlocked = birthdayUnlocked || Date.now() >= unlockAt.getTime();
+    if (!birthdayUnlocked && !['accueil', 'compte-a-rebours'].includes(name)) {
+      name = 'compte-a-rebours';
+    }
     if (name === 'famille' && !familyUnlocked) {
       name = 'enigme';
       if (location.hash !== '#enigme') history.replaceState({ step: name }, '', '#enigme');
@@ -45,11 +52,10 @@
       if (location.hash !== `#${name}`) history.replaceState({ step: name }, '', `#${name}`);
     }
     if (name === 'famille') familySeen = true;
-    if (document.body.dataset.step === 'compte-a-rebours' && name !== 'compte-a-rebours' && name !== 'galaxie' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-    }
     clearTimeout(countdownTimer);
     countdownTimer = null;
+    clearInterval(birthdayTickTimer);
+    birthdayTickTimer = null;
     steps.forEach(section => {
       const active = section.dataset.step === name;
       section.hidden = !active;
@@ -107,36 +113,33 @@
     }
   }
 
-  function startCountdown() {
+  function startCountdown(playMusic = true) {
+    birthdayUnlocked = birthdayUnlocked || Date.now() >= unlockAt.getTime();
+    if (birthdayUnlocked) {
+      if (playMusic) playTrack('galaxie');
+      showStep('galaxie');
+      return;
+    }
+    if (playMusic) playTrack('message');
     showStep('compte-a-rebours');
-    const number = $('#countdown-number');
-    let value = 3;
-    number.textContent = String(value);
-    speakCountdownNumber(value);
-    const tick = () => {
-      value -= 1;
-      if (value <= 0) {
-        number.textContent = '♥';
-        countdownTimer = setTimeout(() => showStep('galaxie'), 500);
+    const updateCountdown = () => {
+      const remaining = Math.max(0, unlockAt.getTime() - Date.now());
+      if (remaining === 0) {
+        birthdayUnlocked = true;
+        clearInterval(birthdayTickTimer);
+        birthdayTickTimer = null;
+        showStep('galaxie');
         return;
       }
-      number.textContent = String(value);
-      speakCountdownNumber(value);
-      countdownTimer = setTimeout(tick, 850);
+      const totalSeconds = Math.floor(remaining / 1000);
+      $('#countdown-hours').textContent = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+      $('#countdown-minutes').textContent = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+      $('#countdown-seconds').textContent = String(totalSeconds % 60).padStart(2, '0');
     };
-    countdownTimer = setTimeout(tick, 850);
-  }
-
-  function speakCountdownNumber(value) {
-    const words = { 3: 'Trois', 2: 'Deux', 1: 'Un' };
-    if (!words[value] || !('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') return;
-    const utterance = new SpeechSynthesisUtterance(words[value]);
-    utterance.lang = 'fr-FR';
-    utterance.rate = 1.08;
-    const frenchVoice = window.speechSynthesis.getVoices().find(voice => voice.lang.toLowerCase().startsWith('fr'));
-    if (frenchVoice) utterance.voice = frenchVoice;
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(utterance);
+    updateCountdown();
+    if (document.body.dataset.step === 'compte-a-rebours') {
+      birthdayTickTimer = setInterval(updateCountdown, 1000);
+    }
   }
 
   document.addEventListener('click', event => {
@@ -146,8 +149,7 @@
     const track = button.dataset.track;
     if (track) playTrack(track);
     if (destination === 'compte-a-rebours') {
-      // Démarrer au premier geste afin que les navigateurs mobiles autorisent le son.
-      playTrack('galaxie');
+      // Démarrer la chanson du poème au premier geste, comme l’exigent les navigateurs mobiles.
       startCountdown();
     } else {
       showStep(destination);
@@ -226,11 +228,13 @@
     });
   }
 
-  window.addEventListener('popstate', () => showStep(currentStepFromUrl(), false));
-  window.addEventListener('hashchange', () => {
+  const restoreStepFromUrl = () => {
     const requested = currentStepFromUrl();
-    if (document.body.dataset.step !== requested) showStep(requested, false);
-  });
+    if (requested === 'compte-a-rebours') startCountdown(false);
+    else if (document.body.dataset.step !== requested) showStep(requested, false);
+  };
+  window.addEventListener('popstate', restoreStepFromUrl);
+  window.addEventListener('hashchange', restoreStepFromUrl);
   audio.addEventListener('error', () => announce('Ce fichier audio ne peut pas être lu.'));
 
   const openingPhoto = $('#opening-photo');
@@ -378,5 +382,7 @@
 
   if (window.THREE) initMemoryGalaxy();
   else window.addEventListener('load', initMemoryGalaxy, { once: true });
-  showStep(currentStepFromUrl(), false);
+  const initialStep = currentStepFromUrl();
+  showStep(initialStep, false);
+  if (initialStep === 'compte-a-rebours') startCountdown(false);
 })();

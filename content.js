@@ -1,5 +1,7 @@
 /* Contenus personnels, associés aux étapes de la surprise. */
 window.SURPRISE_CONTENT = {
+  // Déverrouillage à minuit le jour de l’anniversaire (heure de Paris, UTC+1).
+  unlockAt: '2026-12-18T00:00:00+01:00',
   opening: {
     photo: 'assets/photos/ouverture/photo-ouverture.webp',
     photoAlt: 'Portrait pour ouvrir la surprise',
