@@ -1,36 +1,98 @@
 /*
-  CONFIGURATION DES SOUVENIRS
-  Les chemins indiqués dans MEDIA_GUIDE.md correspondent aux dossiers du dépôt.
-  Ajoute les fichiers dans leurs dossiers, puis indique leur chemin ici.
-  Laisser les listes vides jusqu'à ce que les vrais médias soient prêts.
+  Contenus personnalisés du site.
+  Les originaux photo JPG restent conservés dans assets/photos/ ; les versions WebP
+  ci-dessous sont plus légères pour le chargement sur téléphone.
 */
 window.SURPRISE_CONTENT = {
-  // Photos de la scène 3D et de la galerie. Ex.: { src: 'assets/photos/galaxie/photo-01.jpg', title: 'Titre', caption: 'Souvenir', alt: 'Description' }
-  photos: [],
+  // Photos affichées dans l’album et en orbite autour de la galaxie.
+  photos: [
+    {
+      src: 'assets/photos/ouverture/photo-ouverture.webp',
+      title: 'Un sourire qui nous guide',
+      caption: 'Un souvenir à garder près du cœur.',
+      alt: 'Portrait à l’extérieur'
+    },
+    {
+      src: 'assets/photos/galaxie/photo-01.webp',
+      title: 'Un moment précieux',
+      caption: 'Un joli souvenir en famille.',
+      alt: 'Portrait avec un foulard bleu'
+    },
+    {
+      src: 'assets/photos/galaxie/photo-02.webp',
+      title: 'Un instant de recueillement',
+      caption: 'Un souvenir plein de douceur.',
+      alt: 'Portrait dans une église'
+    },
+    {
+      src: 'assets/photos/galaxie/photo-03.webp',
+      title: 'Au jardin',
+      caption: 'Une belle journée dehors.',
+      alt: 'Portrait dans un jardin fleuri'
+    },
+    {
+      src: 'assets/photos/famille/photo-famille-02.webp',
+      title: 'Un beau portrait',
+      caption: 'Un visage cher à la famille.',
+      alt: 'Portrait souvenir'
+    },
+    {
+      src: 'assets/photos/famille/photo-famille.webp',
+      title: 'Un souvenir à garder',
+      caption: 'Avec tout notre amour.',
+      alt: 'Portrait en selfie'
+    }
+  ],
 
-  // Playlist de la page actuelle. Ex.: { src: 'assets/audio/galaxie/chanson-galaxie.mp3', title: 'Titre', note: 'Petit mot' }
-  songs: [],
+  // Les fichiers fournis sont des pistes AAC dans un conteneur M4A.
+  songs: [
+    {
+      src: 'assets/audio/galaxie/chanson-galaxie.m4a',
+      title: 'La chanson de la surprise',
+      note: 'Pour accompagner la galaxie et ses souvenirs.'
+    },
+    {
+      src: 'assets/audio/message/chanson-message.m4a',
+      title: 'La chanson du poème',
+      note: 'À écouter en découvrant les mots du cœur.'
+    },
+    {
+      src: 'assets/audio/famille/chanson-famille.m4a',
+      title: 'La chanson de la famille',
+      note: 'Pour la dernière étape de la surprise.'
+    }
+  ],
 
-  // Poèmes visibles sur le site actuel. Les textes restent à fournir.
-  poems: [],
+  poems: [
+    {
+      src: 'assets/poems/maman-52-ans.txt',
+      title: '🌹 Maman, mon premier amour, ma plus grande force',
+      excerpt: 'Un poème d’amour, de gratitude et de fierté, écrit pour tes 52 ans.',
+      signature: 'Joyeux anniversaire pour tes 52 ans !'
+    }
+  ],
 
-  // Emplacements prévus pour le futur parcours en plusieurs étapes.
+  // Préparation du futur parcours en plusieurs étapes.
   journey: {
     opening: {
-      photo: '',
+      photo: 'assets/photos/ouverture/photo-ouverture.webp',
       text: '',
       handwritingFont: ''
     },
     galaxy: {
-      song: ''
+      song: 'assets/audio/galaxie/chanson-galaxie.m4a'
     },
     message: {
-      text: '',
-      song: ''
+      poemFile: 'assets/poems/maman-52-ans.txt',
+      song: 'assets/audio/message/chanson-message.m4a'
     },
     family: {
-      photo: '',
-      song: ''
+      photos: [
+        'assets/photos/ouverture/photo-ouverture.webp',
+        'assets/photos/famille/photo-famille-02.webp',
+        'assets/photos/famille/photo-famille.webp'
+      ],
+      song: 'assets/audio/famille/chanson-famille.m4a'
     }
   }
 };

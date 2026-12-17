@@ -140,7 +140,7 @@
   }
 
   function renderPoems() {
-    const poems = Array.isArray(content.poems) ? content.poems.filter(item => item && item.text) : [];
+    const poems = Array.isArray(content.poems) ? content.poems.filter(item => item && (item.text || item.src)) : [];
     if (!poems.length) {
       addEmptyState(poemGrid, 'Les mots du cœur', 'Prépare un poème ou quelques lignes et ajoute-les à la liste poems dans content.js.', '03');
       return;
@@ -158,18 +158,46 @@
       const title = document.createElement('h3');
       title.textContent = safeText(poem.title || `Quelques mots ${index + 1}`);
       const excerpt = document.createElement('p');
-      excerpt.textContent = safeText(poem.excerpt || poem.text.slice(0, 90));
+      excerpt.textContent = safeText(poem.excerpt || (poem.text || '').slice(0, 90));
       button.append(mark, title, excerpt);
-      button.addEventListener('click', () => {
-        const article = document.createElement('article');
-        article.className = 'dialog-poem';
-        const heading = document.createElement('h2');
-        heading.textContent = safeText(poem.title || 'Pour toi');
-        const text = document.createElement('p');
-        text.textContent = safeText(poem.text);
-        article.append(heading, text);
-        dialogContent.replaceChildren(article);
-        if (!dialog.open) dialog.showModal();
+      button.addEventListener('click', async () => {
+        try {
+          const response = poem.text ? null : await fetch(poem.src);
+          if (response && !response.ok) throw new Error('Le fichier du poème est introuvable.');
+          const poemText = poem.text || await response.text();
+          const article = document.createElement('article');
+          article.className = 'dialog-poem';
+          const label = document.createElement('p');
+          label.className = 'poem-label';
+          label.textContent = 'Une lettre pour Maman';
+          const heading = document.createElement('h2');
+          heading.className = 'poem-title';
+          heading.textContent = safeText(poem.title || 'Pour toi');
+          const divider = document.createElement('div');
+          divider.className = 'poem-divider';
+          divider.setAttribute('aria-hidden', 'true');
+          const scrollArea = document.createElement('div');
+          scrollArea.className = 'poem-scroll';
+          const text = document.createElement('p');
+          text.className = 'poem-copy';
+          text.textContent = safeText(poemText);
+          scrollArea.append(text);
+          const signature = document.createElement('footer');
+          signature.className = 'poem-signature';
+          const signatureLabel = document.createElement('span');
+          signatureLabel.className = 'poem-signature-label';
+          signatureLabel.textContent = 'Avec tout mon amour';
+          const signatureText = document.createElement('strong');
+          signatureText.className = 'poem-signature-text';
+          signatureText.textContent = safeText(poem.signature || 'Joyeux anniversaire !');
+          signature.append(signatureLabel, signatureText);
+          article.append(label, heading, divider, scrollArea, signature);
+          dialog.classList.add('media-dialog-poem');
+          dialogContent.replaceChildren(article);
+          if (!dialog.open) dialog.showModal();
+        } catch (error) {
+          liveMessage.textContent = 'Impossible d’ouvrir le poème. Vérifie le fichier indiqué dans content.js.';
+        }
       });
       poemGrid.append(button);
     });
@@ -190,7 +218,10 @@
   });
   $('.dialog-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-  dialog.addEventListener('close', () => dialogContent.replaceChildren());
+  dialog.addEventListener('close', () => {
+    dialogContent.replaceChildren();
+    dialog.classList.remove('media-dialog-poem');
+  });
 
   renderPhotos();
   renderSongs();
@@ -305,8 +336,11 @@
   photos.slice(0, 8).forEach((photo, index, all) => {
     loader.load(photo.src, texture => {
       const angle = index / all.length * Math.PI * 2;
+      const imageAspect = (texture.image?.width || 1) / (texture.image?.height || 1);
+      const cardHeight = .76;
+      const cardWidth = Math.min(.84, Math.max(.34, cardHeight * imageAspect));
       const frame = new THREE.Mesh(
-        new THREE.PlaneGeometry(.7, .76),
+        new THREE.PlaneGeometry(cardWidth, cardHeight),
         new THREE.MeshBasicMaterial({ map: texture, side: THREE.DoubleSide, color: 0xffffff })
       );
       const orbitAngle = angle;

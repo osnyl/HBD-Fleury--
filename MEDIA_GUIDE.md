@@ -1,54 +1,37 @@
-# Où ajouter les photos et les chansons
+# Médias du site
 
-Les dossiers sont déjà créés dans `assets/`. Dépose simplement les fichiers dans le dossier correspondant. Utilise des noms courts, sans espaces ni accents, par exemple `photo-01.jpg` ou `chanson-message.mp3`.
+Les médias sont rangés par étape dans `assets/`. Les chemins sans espace dans les noms sont inscrits dans `content.js`.
 
-## Photos
+## Photos déjà ajoutées
 
-| Type de photo | Dossier | Exemple de nom |
-| --- | --- | --- |
-| Grande photo d’ouverture | `assets/photos/ouverture/` | `photo-ouverture.jpg` |
-| Photos qui tourneront autour de la galaxie 3D | `assets/photos/galaxie/` | `photo-01.jpg`, `photo-02.jpg`, `photo-03.jpg` |
-| Photo finale de ta mère, ta sœur et toi | `assets/photos/famille/` | `photo-famille.jpg` |
+Les originaux JPG sont conservés. Des copies WebP plus légères sont utilisées sur le site pour accélérer le chargement sur téléphone.
 
-Formats conseillés : JPG ou WebP pour les photos. Garde les originaux en bonne qualité, mais vise des fichiers optimisés pour le web afin que la page charge vite sur téléphone.
+| Usage | Fichier affiché |
+| --- | --- |
+| Photo d’ouverture | `assets/photos/ouverture/photo-ouverture.webp` |
+| Images en orbite et dans l’album | `assets/photos/galaxie/photo-01.webp` à `photo-03.webp` |
+| Portraits déposés dans le dossier famille | `assets/photos/famille/photo-famille.webp` et `photo-famille-02.webp` |
 
-## Chansons
+Les deux images du dossier famille sont des portraits séparés, pas une photo de groupe. Le montage final pourra les réunir avec la photo d’ouverture. Il faudra confirmer qui apparaît sur chaque portrait avant d’ajouter les noms.
 
-| Étape | Dossier | Exemple de nom |
-| --- | --- | --- |
-| Scène 3D / surprise | `assets/audio/galaxie/` | `chanson-galaxie.mp3` |
-| Texte dans le cadre | `assets/audio/message/` | `chanson-message.mp3` |
-| Photo de famille finale | `assets/audio/famille/` | `chanson-famille.mp3` |
+Pour ajouter d’autres images, dépose les originaux JPG ou WebP dans le dossier voulu. Si tu ajoutes un JPG volumineux, une version WebP légère pourra être préparée pour l’affichage.
 
-Le format MP3 est le choix le plus compatible avec les téléphones. Assure-toi d’avoir le droit d’utiliser et de partager les fichiers choisis. La lecture démarrera après un appui de la personne sur la page, car les navigateurs mobiles bloquent souvent la musique automatique.
+## Chansons déjà ajoutées
 
-## Après avoir déposé un fichier
+Les fichiers déposés sont des pistes AAC dans un conteneur M4A. Leur extension a été corrigée en `.m4a` pour correspondre à leur format réel ; leur contenu n’a pas été modifié.
 
-Mettre un fichier dans son dossier ne l’affiche pas automatiquement : il faut aussi indiquer son chemin dans `content.js`. Les entrées déjà utilisées par la page actuelle sont `photos`, `songs` et `poems`. Les champs `journey.opening`, `journey.galaxy`, `journey.message` et `journey.family` préparent le futur parcours, mais celui-ci n’est pas encore câblé à l’interface.
+| Étape | Fichier utilisé |
+| --- | --- |
+| Scène 3D / surprise | `assets/audio/galaxie/chanson-galaxie.m4a` |
+| Poème dans le cadre | `assets/audio/message/chanson-message.m4a` |
+| Scène famille | `assets/audio/famille/chanson-famille.m4a` |
 
-Exemple de photo pour la scène 3D et la galerie :
+Les fichiers sont présents et lisibles. La musique se lance sur interaction, car les navigateurs mobiles bloquent souvent la lecture automatique.
 
-```js
-photos: [
-  {
-    src: 'assets/photos/galaxie/photo-01.jpg',
-    title: 'Un beau souvenir',
-    caption: 'Un petit moment ensemble.',
-    alt: 'Description de ce que montre la photo'
-  }
-]
-```
+## Poème et configuration
 
-Exemple de chanson pour la liste actuelle :
+Le poème est conservé dans `assets/poems/maman-52-ans.txt`. Son titre, son extrait et sa signature d’anniversaire sont configurés dans `content.js`. Le site affiche « Joyeux anniversaire pour tes 52 ans ! » en signature centrée sous le poème.
 
-```js
-songs: [
-  {
-    src: 'assets/audio/galaxie/chanson-galaxie.mp3',
-    title: 'Notre chanson',
-    note: 'Quelques mots sur ce choix.'
-  }
-]
-```
+Les photos et chansons de la page actuelle sont aussi référencées dans `content.js`. Les champs `journey.opening`, `journey.galaxy`, `journey.message` et `journey.family` sont prêts pour le futur parcours en plusieurs étapes. Cette navigation n’est pas encore connectée aux boutons de la page.
 
-Les chemins sont relatifs à la racine du dépôt. Respecte exactement les majuscules et minuscules des noms. Si tu préfères ne pas éditer le fichier toi-même, tu peux déposer les médias et me dire leurs noms ; on pourra ensuite relier le tout.
+Pour les photos ou chansons ajoutées plus tard, copie le chemin dans la liste `photos` ou `songs` de `content.js`. Un fichier déposé dans un dossier ne s’affiche pas automatiquement.
