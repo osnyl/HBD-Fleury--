@@ -36,6 +36,9 @@
       name = 'enigme';
       if (location.hash !== '#enigme') history.replaceState({ step: name }, '', '#enigme');
     }
+    if (document.body.dataset.step === 'compte-a-rebours' && name !== 'compte-a-rebours' && name !== 'galaxie' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
     clearTimeout(countdownTimer);
     countdownTimer = null;
     steps.forEach(section => {
@@ -100,6 +103,7 @@
     const number = $('#countdown-number');
     let value = 3;
     number.textContent = String(value);
+    speakCountdownNumber(value);
     const tick = () => {
       value -= 1;
       if (value <= 0) {
@@ -108,9 +112,22 @@
         return;
       }
       number.textContent = String(value);
+      speakCountdownNumber(value);
       countdownTimer = setTimeout(tick, 850);
     };
     countdownTimer = setTimeout(tick, 850);
+  }
+
+  function speakCountdownNumber(value) {
+    const words = { 3: 'Trois', 2: 'Deux', 1: 'Un' };
+    if (!words[value] || !('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') return;
+    const utterance = new SpeechSynthesisUtterance(words[value]);
+    utterance.lang = 'fr-FR';
+    utterance.rate = 1.08;
+    const frenchVoice = window.speechSynthesis.getVoices().find(voice => voice.lang.toLowerCase().startsWith('fr'));
+    if (frenchVoice) utterance.voice = frenchVoice;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(utterance);
   }
 
   document.addEventListener('click', event => {

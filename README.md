@@ -5,7 +5,7 @@ Site statique en français, pensé d’abord pour le téléphone. Il présente u
 ## Parcours
 
 1. Photo d’ouverture et extrait du poème qui s’écrit à l’écran.
-2. Question « T’es prête ? 🥰😉 » puis compte à rebours de trois secondes.
+2. Question « T’es prête ? 🥰😉 » puis compte à rebours de trois secondes, annoncé par la voix française du navigateur (« Trois, deux, un »).
 3. Galaxie originale en particules avec HBD, cœur lumineux et photos en orbite.
 4. Poème complet sur une page ouverte, décorée aux coins; le défilement de page permet de lire la suite, avec une grande signature.
 5. Devinette dont la bonne réponse — 52 — déverrouille la scène famille et lance sa chanson.
