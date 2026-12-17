@@ -28,8 +28,8 @@ Le verrou de la devinette est ludique et côté navigateur; il ne protège pas u
 
 ## Fichiers et publication
 
-- Dépôt : [osnyl/HBD-Fleury--](https://github.com/osnyl/HBD-Fleury--)
-- Site GitHub Pages : <https://osnyl.github.io/HBD-Fleury--/>
+- Dépôt : [osnyl/Maman](https://github.com/osnyl/Maman)
+- Site GitHub Pages : <https://osnyl.github.io/Maman/>
 - `content.js` regroupe les textes, images et pistes de chaque scène.
 - `app.js` pilote l’écriture progressive, le compte à rebours, le verrou de devinette, la navigation, l’audio et la galaxie.
 - `index.html` et `style.css` décrivent les scènes et leur présentation mobile.
